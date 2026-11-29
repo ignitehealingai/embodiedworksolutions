@@ -5,25 +5,21 @@ photo below has a reserved spot. Until the file exists, the page shows a
 stand-in (one of SK's nature photos or a credited Centre for Ageing Better /
 Unsplash photo) or quietly hides that spot. Nothing looks broken.
 
-## ⚠️ Reference images in use right now (replace or license before going live)
+## Photos in use (Unsplash License: free to use, no permission needed)
 
-These six files were cropped from the visual-inspiration page in SK's brief so
-the preview shows the intended look. **They aren't SK's photos, and their
-licenses are unknown.** Before
-merging to `main`, either replace each one with your own photo (same filename)
-or confirm you have a license to use it.
+Downloaded from Unsplash by SK on Nov 29, 2026. Credit isn't required, but it's kind.
 
-| File | Where |
-|---|---|
-| `entrepreneur-messy-middle.webp` | Home: For Individuals |
-| `organizational-change-team.webp` | Home: For Organizations |
-| `experience-recognition.webp` | Home experience strip |
-| `experience-perspective.webp` | Home experience strip |
-| `experience-action.webp` | Home experience strip |
-| `finally-able-to-exhale.webp` | Home experience strip |
-
-The four `experience-*` / exhale images are small (about 230 px wide), so they're
-fine as thumbnails but will look soft if used larger.
+| File | Where | Photographer | Unsplash page |
+|---|---|---|---|
+| `entrepreneur-messy-middle.webp` | Home: For Individuals | Elisa Ventur | https://unsplash.com/photos/yjHh4JpZQT8 |
+| `organizational-change-team.webp` | Home: For Organizations (rotated 180° so the notes read upright) | UX Indonesia | https://unsplash.com/photos/w00FkE6e8zE |
+| `experience-recognition.webp` | Home: "You need a team." | Vitaly Gariev | https://unsplash.com/photos/PsV8ypwsd-0 |
+| `experience-perspective.webp` | Home: "Let's bring your vision into focus." (cropped to the ball, rotated so the mountains stand upright) | Sean Foster | https://unsplash.com/photos/ZbWkQu9Z-Jc |
+| `experience-action.webp` | Home: "Now let's get to work." | Centre for Ageing Better (also public domain) | https://unsplash.com/photos/0kyNvW-Oa7o |
+| `finally-able-to-exhale.webp` | Home: "Imagine being able to exhale." | Vitaly Gariev | https://unsplash.com/photos/CjtMyZmo2OU |
+| `how-it-works-team.webp` | How it works: header | Christina @ #WOCinTech Chat | https://unsplash.com/photos/jzonFmreWok |
+| `contact-conversation.webp` | Contact: header | Christina @ #WOCinTech Chat | https://unsplash.com/photos/LQ1t-8Ms5PY |
+| `help-ageing-better.webp`, `home-ageing-better.webp` | Using AI header; fallbacks | Centre for Ageing Better | (credited on page) |
 
 ## How to add a photo (no code changes needed)
 
@@ -42,6 +38,10 @@ wider or taller shape on phones.
 the website. Keep screens and papers free of real names, finances, passwords,
 or client information. These are illustrative scenes, so the site labels them
 that way; don't caption them as real client work.
+
+## Your own photos later (optional)
+
+Every photo above can be swapped for one of your own by saving it under the same filename. The list below is the original shot plan.
 
 ## Priority order (shoot these first)
 
