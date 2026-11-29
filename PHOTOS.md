@@ -64,6 +64,8 @@ Every photo above can be swapped for one of your own by saving it under the same
   reduce motion see it sharp from the start.
 - **Exhale feelings:** `relief.webp`, `pride.webp`, `thrill.webp`.
 - **Magnolia sequence** (`q1`–`q4`) on the How it works steps.
+- **Embodiment moments:** leaves on still water (`exhale.webp`) beside "We start in the body"; new leaf (`build.webp`) beside Scrum for One™; butterfly (`thrill.webp`) under "Your magic sauce" on About; iris (`iris.webp`) beside the AI commitments; tangled roots (`systems.webp`) behind the homepage closing invitation.
+- **Share image:** `assets/share-forest-3.jpg`, the forest with the site name and tagline, shown when the link is shared. The seedling version is still on the `seedling-share-image` branch.
 - **About:** `rcsd-mushrooms.webp` and the page header.
 - **Headers:** the homepage top is your green forest with text only, and every inner page header still uses your nature photo as its background (green overlay kept), with a people photo or your headshot set into it.
 

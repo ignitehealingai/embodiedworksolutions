@@ -474,3 +474,19 @@ a.more { color: var(--forest); font-weight: 700; text-decoration-thickness: 1px;
 /* tired band follows directly: trim its top so the two read as one moment */
 .vacation + .tired { padding-top: 4rem; }
 .vacation h2, .vacation p { text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+
+/* ---------- Nature photos beside text (embodiment moments) ---------- */
+.nature-split { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3.5rem; align-items: center; }
+.nature-split.flip { grid-template-columns: .8fr 1.2fr; }
+.nature-pic { margin: 0; }
+.nature-pic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; display: block; }
+.nature-pic.wide { margin-top: 1.75rem; }
+.nature-pic.wide img { aspect-ratio: 16 / 10; }
+.grounded .nature-split ul { grid-template-columns: 1fr; gap: .9rem; }
+.commit .nature-split ul { grid-template-columns: 1fr; }
+.keepmoving .nature-split ul { grid-template-columns: 1fr; }
+.final.roots { background-size: cover; background-position: center; }
+@media (max-width: 900px) {
+  .nature-split, .nature-split.flip { grid-template-columns: 1fr; gap: 2rem; }
+  .nature-pic img { aspect-ratio: 16 / 10; }
+}
