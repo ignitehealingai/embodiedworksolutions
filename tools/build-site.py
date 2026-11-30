@@ -246,7 +246,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
     <div>
       <p class="eyebrow">Your first session</p>
       <h2>Finding the Start Button.</h2>
-      <p class="price">$199</p>
+      <p class="price">$99</p>
       <p>You know something needs to change. Maybe you even have ideas. But figuring out where to start has become a project of its own. In 90 minutes we untangle what’s going on and find a practical place to begin, and often we start building right there.</p>
       <ul class="facts"><li>90 minutes</li><li>Fixed price</li><li>Zoom or in person</li></ul>
       <div class="actions"><a href="{mail('Finding the Start Button session')}" class="btn warm">Find your start button ↗</a><a class="more" href="how-it-works.html">How working together works →</a></div>
@@ -354,7 +354,7 @@ how = page_hero('header-how.webp', 'How it works', 'From stuck to moving.',
     <p class="eyebrow">Ways to work together</p>
     <h2>Just enough support for what you need.</h2>
     <div class="cards3">
-      <div class="card feature"><span class="tag">Start here</span><h3>Finding the Start Button</h3><p class="cost">$199 · 90 minutes</p><p>We untangle what’s going on and find a practical place to begin.</p></div>
+      <div class="card feature"><span class="tag">Start here</span><h3>Finding the Start Button</h3><p class="cost">$99 · 90 minutes</p><p>We untangle what’s going on and find a practical place to begin.</p></div>
       <div class="card"><span class="tag">Build together</span><h3>A defined project</h3><p class="cost">Priced by project, quoted up front</p><p>A piece of work with a clear finish line.</p></div>
       <div class="card"><span class="tag">Ongoing</span><h3>Partnership</h3><p class="cost">Hourly, or a monthly package</p><p>Bigger projects, organizational engagements, team rollouts, or continuing support.</p></div>
     </div>
@@ -398,6 +398,25 @@ ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
                extra='\n      <div class="actions"><a href="contact.html" class="btn warm">Bring me your AI question ↗</a></div>',
                figure='<figure><img src="assets/photos/home-ageing-better.webp" style="object-position:center 25%" alt="A woman with white hair and glasses smiles while talking on the phone at an outdoor table, her laptop open in front of her" width="960" height="1200" fetchpriority="high" /></figure>') + f'''
 <main id="main">
+
+<section class="band" id="why-learn">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Why learn it</p>
+      <h2>AI is becoming the new Google.</h2>
+      <p class="lede">When Google was new, people had real fears about it, and some of them were right. Now “Did you google it?” is the first thing we ask when someone doesn’t know how to do something.</p>
+      <p class="muted">AI is moving the same way. It has real problems. It also has real benefits. You don’t have to love it to learn how it works, and learning how it works is how you get a say in it.</p>
+    </div>
+    <div>
+      <h3>What it’s actually good for, used well</h3>
+      <ul class="qlist">
+        <li>Turning a messy pile of notes into a plan</li>
+        <li>Explaining something confusing in plain language</li>
+        <li>Drafting the email you’ve been avoiding</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <section class="band why" id="why-a-person">
   <div class="wrap">
@@ -453,6 +472,34 @@ ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
   <div class="wrap narrow">
     <p class="eyebrow">The real concerns</p>
     <h2>Questions people ask about AI.</h2>{aifaq_html}
+  </div>
+</section>
+
+<section class="band" id="learn-on-your-own">
+  <div class="wrap">
+    <p class="eyebrow">Prefer to learn on your own?</p>
+    <h2>Free places to start.</h2>
+    <p class="lede">Not everyone wants a person beside them, and that’s okay. These are free, and they’re good.</p>
+    <div class="two-col" style="margin-top:1.5rem">
+      <div>
+        <h3>Independent &amp; responsible AI</h3>
+        <ul class="res">
+          <li><a href="https://www.elementsofai.com/" target="_blank" rel="noopener">Elements of AI</a> · University of Helsinki. What AI is and isn’t, with no math or coding.</li>
+          <li><a href="https://www.humanetech.com/" target="_blank" rel="noopener">Center for Humane Technology</a> · Nonprofit. The bigger questions about AI and what it’s doing to us.</li>
+          <li><a href="https://aiforgood.itu.int/" target="_blank" rel="noopener">AI for Good</a> · United Nations (ITU). Free talks on using AI to serve people and the planet.</li>
+          <li><a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Cracks &amp; Seeds</a> · My own writing on staying human with AI.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>From the companies that make the tools</h3>
+        <p class="muted">Good beginner courses. Just know they also teach their own products.</p>
+        <ul class="res">
+          <li><a href="https://www.anthropic.com/ai-fluency" target="_blank" rel="noopener">AI Fluency: Framework &amp; Foundations</a> · Anthropic (Claude). Working with AI effectively and ethically, about 3–4 hours.</li>
+          <li><a href="https://academy.openai.com/" target="_blank" rel="noopener">OpenAI Academy</a> · OpenAI (ChatGPT). Courses and videos for getting started.</li>
+          <li><a href="https://www.microsoft.com/microsoft-365/copilot-learning-center" target="_blank" rel="noopener">Copilot Learning Center</a> · Microsoft. Quick ways to start with Copilot, plus free live help.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -537,7 +584,7 @@ write('about.html', 'About SK · Project Manager, Business Analyst &amp; AI Educ
 # =====================================================================
 reasons = [
     ('Free 20-minute conversation', 'I’m not sure what I need', 'Start here. We’ll figure it out together.'),
-    ('Finding the Start Button session', 'Finding the Start Button', 'Book the 90-minute first session ($199).'),
+    ('Finding the Start Button session', 'Finding the Start Button', 'Book the 90-minute first session ($99).'),
     ('A project I’d like help with', 'A specific project', 'Tell me what you’re working on.'),
     ('Organizational consulting inquiry', 'My team or organization', 'Technology rollouts, AI adoption, process and change.'),
     ('Personal AI support', 'Personal AI support', 'Learn AI at your pace, with your own examples.'),
