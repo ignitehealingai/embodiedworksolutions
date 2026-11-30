@@ -1,0 +1,571 @@
+"""Rebuild of the Embodied Work Solutions site (Nov 29, 2026).
+Every page is generated from this one file: one head, one nav, one footer, one stylesheet.
+Rule: each idea appears in exactly one place."""
+import os  # run: python3 tools/build-site.py
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
+SITE = 'https://embodiedworksolutions.com/'
+EMAIL = 'connect@embodiedworksolutions.com'
+
+def mail(subject):
+    from urllib.parse import quote
+    return f'mailto:{EMAIL}?subject={quote(subject)}'
+
+def head(title, desc, path):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content="{desc}" />
+<link rel="canonical" href="{SITE}{'' if path == 'index.html' else path}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Embodied Work Solutions" />
+<meta property="og:title" content="{title}" />
+<meta property="og:description" content="{desc}" />
+<meta property="og:url" content="{SITE}{'' if path == 'index.html' else path}" />
+<meta property="og:image" content="{SITE}assets/share-forest-3.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Embodied Work Solutions: an outside perspective, a practical plan, a partner in getting it done, over a green forest" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{SITE}assets/share-forest-3.jpg" />
+<link rel="icon" type="image/webp" href="assets/leaf.webp" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/site.css" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+'''
+
+NAV_ITEMS = [('index.html', 'Home'), ('how-it-works.html', 'How it works'), ('ai.html', 'Using AI'), ('about.html', 'About'), ('contact.html', 'Let’s talk')]
+
+def nav(cur):
+    c = lambda f: ' aria-current="page"' if f == cur else ''
+    desk = ''.join(f'\n      <li><a href="{f}"{c(f)}>{l}</a></li>' for f, l in NAV_ITEMS[1:4])
+    mob = ''.join(f'\n      <li><a href="{f}"{c(f)}>{l}</a></li>' for f, l in NAV_ITEMS)
+    return f'''<nav aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Embodied Work Solutions, home"><img src="assets/leaf.webp" alt="" width="96" height="109" /><span>Embodied Work<br>Solutions</span></a>
+    <ul class="nav-links">{desk}
+      <li><a href="contact.html" class="btn"{c('contact.html')}>Let’s talk ↗</a></li>
+    </ul>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>{mob}
+    </ul>
+  </div>
+</nav>
+'''
+
+FOOT = f'''<footer>
+  <div class="wrap">
+    <p class="wordmark">Embodied Work Solutions</p>
+    <p class="tagline">An outside perspective. A practical plan. A partner in getting it done.</p>
+    <div class="foot-row">
+      <span><a href="mailto:{EMAIL}">{EMAIL}</a><br>Online, and in person around Chapel Hill &amp; the Triangle, NC</span>
+      <div class="foot-links">
+        <a href="how-it-works.html">How it works</a><a href="ai.html">Using AI</a><a href="about.html">About</a><a href="contact.html">Let’s talk</a>
+        <a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Writing: Cracks &amp; Seeds</a>
+      </div>
+      <span>© 2026 Embodied Work Solutions, LLC</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {{
+  var b = document.querySelector('.menu-toggle'), m = document.getElementById('mobile-menu');
+  if (b && m) {{
+    var set = function (o) {{ b.setAttribute('aria-expanded', String(o)); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); m.hidden = !o; }};
+    b.addEventListener('click', function () {{ set(b.getAttribute('aria-expanded') !== 'true'); }});
+    m.addEventListener('click', function (e) {{ if (e.target.closest('a')) set(false); }});
+    document.addEventListener('keydown', function (e) {{ if (e.key === 'Escape' && !m.hidden) {{ set(false); b.focus(); }} }});
+  }}
+  var f = document.querySelectorAll('.lens-pair .focus');
+  if (!f.length) return;
+  if (!('IntersectionObserver' in window)) {{ f.forEach(function (el) {{ el.classList.add('in-focus'); }}); return; }}
+  var io = new IntersectionObserver(function (es) {{
+    es.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add('in-focus'); io.unobserve(e.target); }} }});
+  }}, {{ threshold: 0.45 }});
+  f.forEach(function (el) {{ io.observe(el); }});
+}})();
+</script>
+</body>
+</html>
+'''
+
+def bg(img, a=0.6, b=0.55, rgb='8,51,38'):
+    return f'style="background-image:linear-gradient(rgba({rgb},{a}),rgba({rgb},{b})),url(assets/photos/{img})"'
+
+def page_hero(img, eyebrow, h1, lede, extra='', figure=''):
+    return f'''<header class="photo-hero page-hero" {bg(img, .68, .62)}>
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{h1}</h1>
+      <p class="lede">{lede}</p>{extra}
+    </div>
+    {figure}
+  </div>
+</header>
+'''
+
+def cta_band(h2, btn='Let’s talk about what you need', href='contact.html'):
+    return f'''<section class="cta-band">
+  <div class="wrap narrow">
+    <h2>{h2}</h2>
+    <div class="actions"><a href="{href}" class="btn light">{btn} ↗</a></div>
+  </div>
+</section>
+</main>
+'''
+
+def write(path, title, desc, body, extra_head=''):
+    html = head(title, desc, path).replace('</head>', extra_head + '</head>') + nav(path) + body + FOOT
+    open(OUT + path, 'w', encoding='utf-8').write(html)
+    print('wrote', path, len(html))
+
+# =====================================================================
+# HOME: recognition → perspective → what I do → first step → invitation
+# =====================================================================
+home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp', .58, .52)}>
+  <div class="wrap">
+    <h1>You’re doing the work of five people. <em>Let’s fix that.</em></h1>
+    <p class="lede">An outside perspective. A practical plan. A partner in getting it done.</p>
+    <div class="actions">
+      <a href="contact.html" class="btn warm">Let’s talk about what you need ↗</a>
+      <a href="#help" class="btn ghost">See how I can help</a>
+    </div>
+    <p class="micro"><span>Free 20-minute conversation</span><span>Zoom or in person</span><span>No pressure</span></p>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="photo-hero band vacation" {bg('relief.webp', .28, .55, '12,22,18')}>
+  <div class="wrap">
+    <h2>When was the last time your mind <em>took a vacation?</em></h2>
+    <p class="sub">Even when you’re not working, part of your brain is still holding everything.</p>
+    <div class="tired-box">
+      <h3>What are you tired of?</h3>
+      <ul class="tired-list">
+        <li>Hunting for a document you know you already have</li>
+        <li>Apps that don’t talk to each other</li>
+        <li>Putting off the same project month after month</li>
+        <li>Your business depending on you remembering everything</li>
+        <li>Wondering if you’re falling behind on AI</li>
+        <li>Being the one holding all the pieces together</li>
+      </ul>
+      <p class="answer">Let’s do something about it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band lens" id="lens">
+  <div class="wrap">
+    <p class="eyebrow">From the trenches to the overlook</p>
+    <h2>It’s hard to see the whole picture when you’re standing in the middle of it.</h2>
+    <div class="lens-pair">
+      <figure>
+        <img src="assets/photos/ease.webp" alt="A path running between tall trees inside a green forest" loading="lazy" width="900" height="675" />
+        <figcaption><strong>In the trenches</strong>You see the next tree, and the next one, and the next.</figcaption>
+      </figure>
+      <div class="lens-arrow" aria-hidden="true">
+        <svg viewBox="0 0 120 80" width="120" height="80"><path d="M6 66 C 40 66, 62 50, 104 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M86 12 L106 14 L102 34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>We step back<br>together</span>
+      </div>
+      <figure class="focus">
+        <img src="assets/photos/clarity.webp" alt="A wide view from a mountain overlook: forested ridges stretching to the horizon" loading="lazy" width="900" height="675" />
+        <figcaption><strong>At the overlook</strong>You see the shape of the land, and where the paths actually lead.</figcaption>
+      </figure>
+    </div>
+    <p class="body">You’ve probably helped a friend sort out in thirty minutes what they’d been stuck on for days, then struggled with the same kind of thing yourself. That’s perspective. I bring a wide angle: I spot how the pieces connect, what’s really in the way, and what needs to happen first.</p>
+    <p class="serif-line">I don’t just help you figure it out. I help you do it.</p>
+  </div>
+</section>
+
+<section class="band help" id="help">
+  <div class="wrap">
+    <p class="eyebrow" style="text-align:center">How I can help</p>
+    <h2>Another member of your team, for as long as you need one.</h2>
+    <div class="halves">
+      <article class="half" id="individuals">
+        <img src="assets/photos/entrepreneur-messy-middle.webp" style="object-position:50% 0%" alt="A woman at her desk with a hand pressed to her forehead, looking down at her laptop" loading="lazy" width="1200" height="900" />
+        <div class="body">
+          <h3 class="title">For Individuals</h3>
+          <p class="subhead">Another brain, another set of eyes, another pair of hands.</p>
+          <ul class="types">
+            <li><span class="who">The overwhelmed entrepreneur</span><span class="q">What could you accomplish if you didn’t have to do it all yourself?</span>We turn the idea into a plan and work through it together.</li>
+            <li><span class="who">The business owner with scattered systems</span><span class="q">Are your tools working together, or are you holding everything together?</span>We connect, organize, simplify, and automate.</li>
+            <li><span class="who">The AI-curious</span><span class="q">Let’s take the mystery out of AI.</span>Hands-on, at your pace, with examples from your own life.</li>
+          </ul>
+          <div class="foot"><a href="contact.html" class="btn warm">Let’s talk about what you need ↗</a><a class="more" href="how-it-works.html#accomplish">What we could accomplish →</a></div>
+        </div>
+      </article>
+      <article class="half org" id="organizations">
+        <img src="assets/photos/organizational-change-team.webp" alt="A team’s hands placing colorful sticky notes on a large printed journey map" loading="lazy" width="1200" height="900" />
+        <div class="body">
+          <h3 class="title">For Organizations</h3>
+          <p class="subhead">Technology only creates value when people can actually use it.</p>
+          <p>You’re bringing in AI, new software, or new processes, and the technology is only half of it.</p>
+          <ul class="checklist">
+            <li>AI readiness and adoption</li>
+            <li>Organizational change management</li>
+            <li>Requirements and business analysis</li>
+            <li>Stakeholder engagement</li>
+            <li>Training and rollout plans</li>
+            <li>Process improvement</li>
+          </ul>
+          <p class="cred">Twenty years working between technical teams and the people who use what they build, as a project manager, business analyst, and change leader. Engagements are scoped and quoted per project.</p>
+          <div class="foot"><a href="{mail('Organizational consulting inquiry')}" class="btn">Talk about your organization ↗</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="note">Photos are illustrative, not actual clients.</p>
+  </div>
+</section>
+
+<section class="band start" id="start">
+  <div class="wrap grid">
+    <figure class="start-graphic" aria-hidden="true">
+      <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="150" cy="270" r="128" fill="none" stroke="#c98a5c" stroke-opacity=".25" stroke-width="2"/>
+        <circle cx="150" cy="270" r="102" fill="none" stroke="#c98a5c" stroke-opacity=".45" stroke-width="2"/>
+        <circle cx="150" cy="270" r="76" fill="#a85226"/>
+        <path d="M134 238 L134 302 L188 270 Z" fill="#fff"/>
+        <path d="M222 214 C 262 176, 266 150, 300 132 S 352 104, 362 82" fill="none" stroke="#0d4a38" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+        <line x1="362" y1="86" x2="362" y2="22" stroke="#0d4a38" stroke-width="5" stroke-linecap="round"/>
+        <path d="M364 24 L404 36 L364 50 Z" fill="#e8b44b"/>
+      </svg>
+    </figure>
+    <div>
+      <p class="eyebrow">Your first session</p>
+      <h2>Finding the Start Button.</h2>
+      <p class="price">$199</p>
+      <p>You know something needs to change. Maybe you even have ideas. But figuring out where to start has become a project of its own. In 90 minutes we untangle what’s going on and find a practical place to begin, and often we start building right there.</p>
+      <ul class="facts"><li>90 minutes</li><li>Fixed price</li><li>Zoom or in person</li></ul>
+      <div class="actions"><a href="{mail('Finding the Start Button session')}" class="btn warm">Find your start button ↗</a><a class="more" href="how-it-works.html">How working together works →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="photo-hero band closing" {bg('systems.webp', .80, .86, '5,38,28')}>
+  <div class="wrap">
+    <h2>What have you been trying to figure out on your own?</h2>
+    <p>Bring me the messy middle: the scattered notes, the half-finished plan, the idea you can’t stop thinking about. You don’t need to know which service you need.</p>
+    <p class="serif-line">We can start wherever you are.</p>
+    <div class="actions"><a href="contact.html" class="btn light">Let’s talk about what you need ↗</a></div>
+    <p class="small">Know someone who could use this? <a href="{mail('A referral')}">Send them my way.</a></p>
+  </div>
+</section>
+</main>
+'''
+ld = '''<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Embodied Work Solutions","url":"https://embodiedworksolutions.com/","email":"connect@embodiedworksolutions.com","image":"https://embodiedworksolutions.com/assets/share-forest-3.jpg","description":"Business systems consulting, project management, AI education and adoption, organizational change management, and hands-on implementation for individuals, small businesses, and organizations.","areaServed":[{"@type":"Place","name":"Chapel Hill, NC"},{"@type":"Place","name":"Research Triangle, North Carolina"},{"@type":"Place","name":"Online"}]}
+</script>
+'''
+write('index.html', 'Embodied Work Solutions · Business, Technology &amp; AI Consulting · Chapel Hill &amp; the Triangle',
+      'You’re doing the work of five people. Let’s fix that. Business systems, project management, and AI support for individuals, small businesses, and organizations, online and around the Triangle, NC.',
+      home, ld)
+
+# =====================================================================
+# HOW IT WORKS: the process, the body, what it produces, cost, questions
+# =====================================================================
+steps = [
+    ('experience-recognition.webp', 'A young man in glasses rubbing his temples in front of his laptop',
+     'You need a team.', 'Tell me what’s going on in a free 20-minute conversation: what you’re trying to do, where you’re stuck, what you’ve tried.'),
+    ('experience-perspective.webp', 'A glass lens ball held up to a mountain view; through it, forested ridges stand sharp and clear',
+     'Let’s bring it into focus.', 'We find what’s connected and what’s really in the way, then agree on what we’ll do and what it costs.'),
+    ('experience-action.webp', 'Two women laughing together as they work through something on a laptop',
+     'Now let’s get to work.', 'We make decisions, build the plan, set up the technology, organize the information, and move it forward.'),
+    ('finally-able-to-exhale.webp', 'A smiling woman leaning back with her hands behind her head, a steaming mug beside her laptop',
+     'Imagine being able to exhale.', 'We check what’s working and adjust, using my Scrum for One™ method: one running list, regular check-ins, small changes.'),
+]
+steps_html = ''.join(f'''
+      <li><img src="assets/photos/{i}" alt="{a}" loading="lazy" width="800" height="1000" /><div class="txt"><span class="num">STEP {n}</span><h3>{h}</h3><p>{p}</p></div></li>'''
+                     for n, (i, a, h, p) in enumerate(steps, 1))
+verbs = [
+    ('CONNECT', 'Connect your scattered email and calendars.', 'Bring accounts, calendars, documents, and apps into one setup that makes sense, so you stop switching between systems and stop missing things.'),
+    ('ORGANIZE', 'Create structure out of disorganization.', 'Sorting, tagging, and making things easy to find. A searchable library or knowledge base means no more hunting for information you know you already have.'),
+    ('SIMPLIFY', 'Cut what’s creating extra work.', 'Unneeded steps, duplicate data entry, overlapping subscriptions, confusing processes. Fewer things to track, and less to pay for.'),
+    ('AUTOMATE', 'Take repetitive tasks off your plate.', 'Templates, integrations, workflows, and AI-assisted steps where they genuinely fit, so your time goes to the work that needs you.'),
+    ('FOCUS', 'Turn your ideas into an actionable plan.', 'What matters most, what’s in the way, what comes first, and where your energy counts. A business plan, a project roadmap, or a content schedule you can actually follow.'),
+    ('BUILD', 'Build what your next stage needs.', 'Plans, systems, resources, simple tools, marketing graphics, and workflows that support where you’re headed.'),
+    ('COMPARE', 'Compare software before you commit.', 'Make an informed choice without spending hours researching every tool, and stop paying for ones you don’t need.'),
+    ('IMPLEMENT', 'Move an unfinished project forward.', 'Not just recommendations. We find where it’s stuck and put the solution into practice, step by step, until it’s working.'),
+]
+verbs_html = ''.join(f'\n      <div class="verb"><span class="v">{v}</span><div><h3>{h}</h3><p>{p}</p></div></div>' for v, h, p in verbs)
+faq = [
+    ('What kinds of projects do you help with?', 'Big or small, work or personal. A business plan, a client onboarding process, a searchable library of everything you’ve collected, a care plan for an aging parent, a meal plan that fits your week. Not sure it counts? Ask.'),
+    ('I’ve started and stopped this before. Is that a problem?', 'Not at all. Most people come to me after a few false starts. We look at what got in the way and build a plan that fits your life this time. And if life gets in the way partway through, we adjust or pause. Pausing isn’t failing.'),
+    ('Will you do the work for me, or teach me to do it?', 'Either, or both. Sometimes I build it, sometimes we build it together, and sometimes I guide you through it. Either way, you leave understanding it and able to keep it going.'),
+    ('Does this work for neurodivergent folks?', 'A lot of what we do supports executive functioning: getting started, breaking big goals into steps, keeping track of the pieces, and holding priorities when life gets full. That’s why this approach often clicks for neurodivergent folks.'),
+    ('Will you understand my field?', 'You’re the expert in your subject, and I learn what I need as we go. When your project calls for a specialist, I’ll help you find one.'),
+]
+faq_html = ''.join(f'\n    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
+how = page_hero('header-how.webp', 'How it works', 'From stuck to moving.',
+                'What working together looks like, what it can produce, and what it costs.',
+                figure='<figure><img src="assets/photos/how-it-works-team.webp" alt="A group of women talking together around a conference table" width="1200" height="900" fetchpriority="high" /></figure>') + f'''
+<main id="main">
+
+<section class="band" id="steps">
+  <div class="wrap">
+    <p class="eyebrow">Four steps</p>
+    <h2>Simple, and built for action.</h2>
+    <ol class="steps">{steps_html}
+    </ol>
+    <p class="ownership"><strong>You stay in charge.</strong> Your goals, decisions, and projects stay yours. I bring perspective, structure, and hands-on help, so you can act on them with more support and more room to think.</p>
+  </div>
+</section>
+
+<section class="band dark" id="body">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Every session</p>
+      <h2>We start in the body.</h2>
+      <p>Learning new things and solving problems go better when you’re present and settled.</p>
+      <ul class="bullets">
+        <li><strong>Arrive.</strong>A few minutes of grounding and breath to get centered.</li>
+        <li><strong>Notice.</strong>We pay attention to what your body is telling you as we work: held breath, tension, fatigue.</li>
+        <li><strong>Adjust.</strong>When your body says slow down or take a break, we listen. The work goes better for it.</li>
+      </ul>
+    </div>
+    <figure><img src="assets/photos/exhale.webp" alt="Autumn leaves resting on still water, the sky reflected among them" loading="lazy" width="900" height="675" /></figure>
+  </div>
+</section>
+
+<section class="band accomplish" id="accomplish">
+  <div class="wrap">
+    <p class="eyebrow">What we could accomplish together</p>
+    <h2>Concrete help. Things you can point to.</h2>
+    <p class="lede">Each one starts with your situation, not a template.</p>
+    <div class="verbs">{verbs_html}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ways">
+  <div class="wrap">
+    <p class="eyebrow">Ways to work together</p>
+    <h2>Just enough support for what you need.</h2>
+    <div class="cards3">
+      <div class="card feature"><span class="tag">Start here</span><h3>Finding the Start Button</h3><p class="cost">$199 · 90 minutes</p><p>We untangle what’s going on and find a practical place to begin.</p></div>
+      <div class="card"><span class="tag">Build together</span><h3>A defined project</h3><p class="cost">Priced by project, quoted up front</p><p>A piece of work with a clear finish line.</p></div>
+      <div class="card"><span class="tag">Ongoing</span><h3>Partnership</h3><p class="cost">Hourly, or a monthly package</p><p>Bigger projects, organizational engagements, team rollouts, or continuing support.</p></div>
+    </div>
+    <p class="muted" style="margin-top:1.5rem">The first conversation is free. Nothing starts until you’ve agreed to the cost. In-person sessions around the Triangle have a travel fee. Invoices go through Wave.</p>
+  </div>
+</section>
+
+<section class="band faq" id="faq" style="background:var(--forest-pale)">
+  <div class="wrap narrow">
+    <p class="eyebrow">Questions</p>
+    <h2>Questions people ask.</h2>{faq_html}
+    <p class="muted" style="margin-top:1.5rem">Questions about AI, privacy, and trust are on the <a href="ai.html#questions">Using AI</a> page.</p>
+  </div>
+</section>
+
+''' + cta_band('What would you love to stop talking about and start doing?')
+write('how-it-works.html', 'How It Works · Process, Pricing &amp; What We Could Accomplish · Embodied Work Solutions',
+      'How working together goes: a free conversation, a clear focus, hands-on work, and regular check-ins. What it can produce, what it costs, and common questions.', how)
+
+# =====================================================================
+# USING AI: why a person, real examples, commitments, questions
+# =====================================================================
+stories = [
+    ('Learning new instruments', 'When I started learning new instruments, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
+    ('Tools for my kids’ schoolwork', 'I built a math practice app made for how one of my kids actually learns. I wrote about it on <a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Cracks &amp; Seeds</a>.', 'A tool shaped around one person’s needs, instead of a generic app.'),
+    ('My own habit-tracking app', 'I built an app to track habits I’m changing, designed around how my brain and body actually work.', 'Tracking what you want to build, in a way you’ll keep using.'),
+    ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with AI, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; it helps me see them.', 'Getting past the blank page on a plan, a project, or a big decision.'),
+]
+stories_html = ''.join(f'\n      <article class="story"><h3>{t}</h3><p>{p}</p><p class="for"><strong>For you:</strong> {f}</p></article>' for t, p, f in stories)
+aifaq = [
+    ('Do I have to use AI?', 'No. You’re always the one deciding, including where AI doesn’t belong.'),
+    ('What happens to what I type into AI?', 'With most commercial tools, what you type may be kept or used to train future models, so I won’t promise “safe.” I’ll show you how to check what a tool keeps, help you decide what to share and what should stay yours, and point you to tools that run on your own computer when the work is tender or unfinished.'),
+    ('Can I trust what it tells me?', 'Not blindly. AI can be wrong and sound completely sure. You’ll practice checking it, so the judgment stays with you.'),
+    ('What about bias?', 'Bias in AI isn’t a glitch. It reflects whose stories got recorded and whose didn’t. We practice noticing where a tool flattens or misses people, and pushing back when it does.'),
+    ('What about the climate cost, and jobs?', 'Both are real, and I won’t smooth them over. Using AI with care includes deciding where it’s worth the cost, and leaning into what only people can do: read a room, catch what the model missed, and make judgment calls that depend on the whole human context.'),
+    ('I’m skeptical of AI. Is this for me?', 'Yes. Especially you. The people who feel what’s wrong before they can name it are exactly who should be in the room. I wrote more in <a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Before You Decide You’re Against AI</a>.'),
+]
+aifaq_html = ''.join(f'\n    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in aifaq)
+ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
+               'Hands-on, shame-free help to learn what AI can actually do for you, and adoption support for teams. Judgment, consent, and care stay human.',
+               extra='\n      <div class="actions"><a href="contact.html" class="btn warm">Bring me your AI question ↗</a></div>',
+               figure='<figure><img src="assets/photos/home-ageing-better.webp" style="object-position:center 25%" alt="A woman with white hair and glasses smiles while talking on the phone at an outdoor table, her laptop open in front of her" width="960" height="1200" fetchpriority="high" /></figure>') + f'''
+<main id="main">
+
+<section class="band why" id="why-a-person">
+  <div class="wrap">
+    <p class="eyebrow">Why work with a person</p>
+    <h2>AI is a powerful tool. Knowing what to do with it is another thing entirely.</h2>
+    <div class="two-col" style="margin-top:2rem">
+      <div>
+        <p>The hard part usually isn’t getting access to AI. It’s knowing:</p>
+        <ul class="qlist">
+          <li>which problem to solve, and which tool fits</li>
+          <li>how to check the answer, and what’s missing from it</li>
+          <li>when an assumption is wrong</li>
+          <li>how to turn an answer into something that works</li>
+          <li>how to bring a change in so people actually use it</li>
+        </ul>
+      </div>
+      <div>
+        <p>I teach AI the way I approach any system: who does it serve, what does it ask of you, and what are you giving up to use it? Sometimes I’ll use AI to help build your solution. Sometimes I’ll recommend something simpler. The goal is to solve the problem, not to use AI for its own sake.</p>
+        <p class="serif-line">You can ask AI for answers. I can help you figure out which questions matter.</p>
+        <p style="margin-top:1.25rem">Leading AI adoption across a team? <a class="more" href="index.html#organizations">How I help organizations →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="examples">
+  <div class="wrap">
+    <p class="eyebrow">How I use it in my own life</p>
+    <h2>Real examples, not promises.</h2>
+    <div class="stories">{stories_html}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="commitments" style="background:var(--warm-white);border-top:1px solid var(--rule)">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">When AI is part of our work</p>
+      <h2>My commitments to you.</h2>
+      <ul class="bullets light-bullets">
+        <li><strong>I’ll tell you</strong>when and how I’m using AI in our work.</li>
+        <li><strong>I’ll ask first</strong>before putting your information into an AI tool.</li>
+        <li><strong>Sensitive information stays out</strong>of AI tools unless we’ve agreed otherwise.</li>
+        <li><strong>I’ll suggest a simpler option</strong>when it fits better.</li>
+        <li><strong>You own</strong>your materials and the work we agree on.</li>
+      </ul>
+    </div>
+    <figure><img src="assets/photos/iris.webp" alt="A deep purple iris up close, its petals open" loading="lazy" width="900" height="675" /></figure>
+  </div>
+</section>
+
+<section class="band faq" id="questions" style="background:var(--forest-pale)">
+  <div class="wrap narrow">
+    <p class="eyebrow">The real concerns</p>
+    <h2>Questions people ask about AI.</h2>{aifaq_html}
+  </div>
+</section>
+
+''' + cta_band('Curious, skeptical, or somewhere in between?', 'Bring me your AI question')
+write('ai.html', 'Using AI · Personalized AI Training &amp; Responsible AI Adoption · Embodied Work Solutions',
+      'Approachable, personalized AI training and AI adoption support, with honest answers about privacy, trust, and when a simpler tool is better.', ai)
+
+# =====================================================================
+# ABOUT: the thread, how I work (RCSD), credentials
+# =====================================================================
+about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
+                  'I’m an intuitive project manager: a thinking partner and an implementation partner.',
+                  figure='<figure class="round"><img src="assets/photos/sk-headshot.webp" alt="SK smiling warmly, with swept-up copper hair and navy glasses, in a navy blazer and light blue shirt" width="720" height="720" fetchpriority="high" /></figure>') + f'''
+<main id="main">
+
+<section class="band" id="thread">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">The common thread</p>
+      <h2>I see how things connect.</h2>
+      <p>My career has taken me through technology, business analysis, project management, organizational change, social work, psychology, coaching, and human-centered design. For a long time I thought those were separate interests. They share a thread.</p>
+      <p>I notice patterns, dependencies, and what’s quietly getting in the way, and I can hold a lot of threads at once without losing the details. I learn unfamiliar systems quickly. And I love the moment when something that felt impossible becomes manageable, because we finally understand the problem and know what to do first.</p>
+      <p class="serif-line">My heart is my navigation. It shapes:</p>
+      <ul class="heartlist">
+        <li>how I listen</li><li>how I approach problems</li>
+        <li>how I respond when someone is struggling</li><li>how I design around real needs</li>
+        <li>how I respect your agency</li><li>how I keep showing up when it gets complicated</li>
+      </ul>
+    </div>
+    <div>
+      <div class="story-card">
+        <p class="eyebrow">An early example</p>
+        <p>Early in my career at a public health nonprofit, I noticed colleagues traveling all over North Carolina to give hospitals paper-based assessments. I saw a better way: a web application that could generate customized reports and point people to resources based on their answers.</p>
+        <p>I worked with a developer to turn the idea into requirements, tested the application, wrote the documentation, and trained the people who used it.</p>
+        <p class="so">That’s still how I work: see the inefficient process, imagine a better one, bring in the right expertise, and help make it real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rcsd" style="background:var(--forest-pale)">
+  <div class="wrap split flip">
+    <figure><img src="assets/photos/rcsd-mushrooms.webp" alt="A cluster of mushrooms rising from the forest floor" loading="lazy" width="900" height="1125" /></figure>
+    <div>
+      <p class="eyebrow">How I work</p>
+      <h2>Regulation-Centered System Design™</h2>
+      <p>The idea at the center of my work is simple: systems work when they align with our nervous systems. Every plan, tool, or system we build gets the same test: does it help you stay steady, connected to yourself, and in charge of how you use it?</p>
+      <p>So we start with you, not your calendar. Drawing on clinical social work training and years of embodiment work, I pay attention to how you’re feeling and where you’re getting stuck, and I may ask about your well-being and the support around you. When a step feels hard, we get curious about it. Maybe it becomes smaller. Maybe we take it together. Maybe someone else is the right person for it.</p>
+      <p class="serif-line">People first. Tools second.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="credentials">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">What I bring</p>
+      <h2>Your magic sauce, plus structure.</h2>
+      <p class="lede">You bring your ideas, your knowledge, what you’re great at. I bring the structure to hold it. Together, we alchemize it into what you set out to do.</p>
+      <ul class="creds">
+        <li><strong>20+ years in project management</strong> · business analysis, change leadership, technology</li>
+        <li><strong>3+ years of daily AI use at work</strong> · Copilot, ChatGPT, Claude, Gemini</li>
+        <li><strong>Responsible Generative AI</strong> · University of Michigan</li>
+        <li><strong>Generative AI for Project Managers</strong> · IBM</li>
+        <li><strong>Change Leadership &amp; Org Development</strong> · Georgetown</li>
+        <li><strong>Diversity, Equity &amp; Inclusion</strong> · Georgetown · CDE®</li>
+        <li><strong>Certified ScrumMaster</strong> (CSM®)</li>
+        <li><strong>MSW, BS Business, BA Psychology</strong> · UNC-Chapel Hill</li>
+        <li><strong>Founder</strong> · Embodied Work Solutions, LLC</li>
+      </ul>
+    </div>
+    <figure><img src="assets/photos/thrill.webp" alt="A yellow swallowtail butterfly landing on purple blooms" loading="lazy" width="900" height="675" /></figure>
+  </div>
+</section>
+
+''' + cta_band('Want to work together?')
+write('about.html', 'About SK · Project Manager, Business Analyst &amp; AI Educator · Embodied Work Solutions',
+      'I’m SK: a thinking partner and implementation partner with 20+ years in technology, project management, business analysis, and organizational change.', about)
+
+# =====================================================================
+# CONTACT
+# =====================================================================
+reasons = [
+    ('Free 20-minute conversation', 'I’m not sure what I need', 'Start here. We’ll figure it out together.'),
+    ('Finding the Start Button session', 'Finding the Start Button', 'Book the 90-minute first session ($199).'),
+    ('A project I’d like help with', 'A specific project', 'Tell me what you’re working on.'),
+    ('Organizational consulting inquiry', 'My team or organization', 'Technology rollouts, AI adoption, process and change.'),
+    ('Personal AI support', 'Personal AI support', 'Learn AI at your pace, with your own examples.'),
+    ('A referral', 'Someone else needs this', 'Introduce us. I’ll take it from there.'),
+]
+reasons_html = ''.join(f'\n      <li><a href="{mail(s)}"><strong>{t}</strong>{d}</a></li>' for s, t, d in reasons)
+contact = page_hero('header-contact.webp', 'Let’s talk', 'Let’s talk about <em>what you need.</em>',
+                    'Tell me what’s going on, and we’ll figure out together whether I can help.',
+                    extra=f'''
+      <div class="actions"><a href="{mail('Free 20-minute conversation')}" class="btn warm">Request a free 20-minute conversation ↗</a></div>
+      <p class="fine">Zoom, or in person around the Triangle (travel fee applies). Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>''',
+                    figure='<figure><img src="assets/photos/contact-conversation.webp" alt="Two women talking at a small table by a sunny window" width="1200" height="900" fetchpriority="high" /></figure>') + f'''
+<main id="main">
+<section class="band" id="reasons">
+  <div class="wrap narrow">
+    <h2>Already know what you’re after?</h2>
+    <p class="muted">Pick a starting point. Each one opens an email with the subject filled in.</p>
+    <ul class="reasons">{reasons_html}
+    </ul>
+    <p class="muted" style="margin-top:2rem">Have questions first? Start with the <a href="how-it-works.html#faq">FAQ</a>.</p>
+  </div>
+</section>
+</main>
+'''
+write('contact.html', 'Let’s Talk · Embodied Work Solutions',
+      'Tell me what’s going on. You don’t need to know which service you need. Start with a free 20-minute conversation on Zoom or in person around the Triangle, NC.', contact)
+
+# old URLs keep working
+redirect = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Embodied Work Solutions</title><meta http-equiv="refresh" content="0; url=index.html#help"><link rel="canonical" href="https://embodiedworksolutions.com/"></head><body><p>This page has moved. <a href="index.html#help">Continue to the home page</a>.</p></body></html>\n'
+for p in ('help.html', 'offerings.html'):
+    open(OUT + p, 'w', encoding='utf-8').write(redirect)
