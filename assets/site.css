@@ -279,3 +279,9 @@ footer .tagline { font-family: var(--serif); font-style: italic; font-size: 1.15
 .res li { padding: .75rem 0 .75rem 1.2rem; border-bottom: 1px solid var(--rule); position: relative; color: var(--text-mid); font-size: .96rem; }
 .res li::before { content: "•"; position: absolute; left: .1rem; color: var(--terracotta); font-size: 1.2rem; line-height: 1.3; }
 .res a { font-weight: 700; }
+
+/* Referral line (home closing): bigger and bold */
+.closing .refer { margin-top: 2rem; font-size: 1.25rem; font-weight: 700; color: #fff; }
+.closing .refer a { color: var(--honey); }
+#thread h3.serif-line { margin-top: 2rem; }
+.nav-links .btn[aria-current="page"] { color: #fff; border-bottom: 0; }
