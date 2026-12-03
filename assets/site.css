@@ -144,7 +144,7 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 .half .body > p { color: var(--text-mid); }
 .types { list-style: none; margin: .5rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
 .types li { padding: 1rem 0; border-bottom: 1px solid var(--rule); color: var(--text-mid); font-size: .97rem; }
-.types .who { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--terracotta); margin-bottom: .3rem; }
+.types .who { display: block; font-size: clamp(.95rem, 1.4vw, 1.1rem); letter-spacing: .13em; text-transform: uppercase; font-weight: 700; color: var(--terracotta); margin-bottom: .4rem; }
 .types .q { display: block; font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; color: var(--forest); margin-bottom: .25rem; }
 .checklist { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; }
 .checklist li { padding: .55rem 0 .55rem 1.4rem; border-bottom: 1px solid var(--border); position: relative; color: var(--text-mid); font-size: .95rem; }
@@ -223,7 +223,7 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.25rem; }
 .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
 .card.feature { border: 2px solid var(--terracotta); }
-.card .tag { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--terracotta); }
+.card .tag { font-size: clamp(.95rem, 1.4vw, 1.1rem); letter-spacing: .13em; text-transform: uppercase; font-weight: 700; color: var(--terracotta); }
 .card h3 { margin: .5rem 0 .4rem; }
 .card .cost { font-weight: 700; color: var(--forest); margin-bottom: .6rem; }
 .card p { color: var(--text-mid); font-size: .96rem; margin: 0; }
@@ -293,7 +293,7 @@ footer .tagline { font-family: var(--serif); font-style: italic; font-size: 1.15
 .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.25rem; }
 .path { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem 2.1rem; display: flex; flex-direction: column; align-items: flex-start; }
 .path.ready { border: 2px solid var(--terracotta); }
-.path .tag { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--terracotta); margin-bottom: .6rem; }
+.path .tag { font-size: clamp(.95rem, 1.4vw, 1.1rem); letter-spacing: .13em; text-transform: uppercase; font-weight: 700; color: var(--terracotta); margin-bottom: .6rem; }
 .path h3 { font-size: clamp(1.6rem, 2.8vw, 2rem); margin-bottom: .6rem; }
 .path p { color: var(--text-mid); }
 .path .btn { margin-top: auto; }
