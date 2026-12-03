@@ -285,3 +285,18 @@ footer .tagline { font-family: var(--serif); font-style: italic; font-size: 1.15
 .closing .refer a { color: var(--honey); }
 #thread h3.serif-line { margin-top: 2rem; }
 .nav-links .btn[aria-current="page"] { color: #fff; border-bottom: 0; }
+
+/* Two ways to start (replaces the start-button drawing) */
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.25rem; }
+.path { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem 2.1rem; display: flex; flex-direction: column; align-items: flex-start; }
+.path.ready { border: 2px solid var(--terracotta); }
+.path .tag { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--terracotta); margin-bottom: .6rem; }
+.path h3 { font-size: clamp(1.6rem, 2.8vw, 2rem); margin-bottom: .6rem; }
+.path p { color: var(--text-mid); }
+.path .btn { margin-top: auto; }
+@media (max-width: 760px) { .paths { grid-template-columns: 1fr; } }
+/* stronger arrow */
+.lens-arrow svg { width: 140px; height: 100px; }
+.lens-pair { grid-template-columns: 1fr 150px 1fr; }
+@media (max-width: 860px) { .lens-pair { grid-template-columns: 1fr; } .lens-arrow svg { width: 80px; height: 58px; } }
+.start .eyebrow { color: var(--terracotta); }
