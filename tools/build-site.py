@@ -34,7 +34,7 @@ def head(title, desc, path):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,700&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/site.css" />
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -50,7 +50,7 @@ def nav(cur):
     mob = ''.join(f'\n      <li><a href="{f}"{c(f)}>{l}</a></li>' for f, l in NAV_ITEMS)
     return f'''<nav aria-label="Main">
   <div class="wrap">
-    <a href="index.html" class="brand" aria-label="Embodied Work Solutions, home"><img src="assets/leaf.webp" alt="" width="96" height="109" /><span>Embodied Work<br>Solutions</span></a>
+    <a href="index.html" class="brand" aria-label="Embodied Work Solutions, home"><img src="assets/leaf.webp" alt="" width="96" height="109" /><span>Embodied Work<br><em>Solutions</em></span></a>
     <ul class="nav-links">{desk}
       <li><a href="contact.html" class="btn"{c('contact.html')}>Free consultation ↗</a></li>
     </ul>
