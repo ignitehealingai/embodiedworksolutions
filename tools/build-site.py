@@ -559,8 +559,8 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
         <li><strong>3+ years of daily AI use at work</strong> · Copilot, ChatGPT, Claude, Gemini</li>
         <li><strong>Responsible Generative AI</strong> · University of Michigan</li>
         <li><strong>Generative AI for Project Managers</strong> · IBM</li>
-        <li><strong>Change Leadership &amp; Org Development</strong> · Georgetown executive certificate (6–7 months)</li>
-        <li><strong>Diversity, Equity &amp; Inclusion</strong> · Georgetown executive certificate (6–7 months) · CDE®</li>
+        <li><strong>Change Leadership &amp; Org Development</strong> · Georgetown executive certificate</li>
+        <li><strong>Diversity, Equity &amp; Inclusion</strong> · Georgetown executive certificate · CDE®</li>
         <li><strong>Certified ScrumMaster</strong> (CSM®)</li>
         <li><strong>MSW, BS Business, BA Psychology</strong> · UNC-Chapel Hill</li>
         <li><strong>Founder</strong> · Embodied Work Solutions, LLC</li>
