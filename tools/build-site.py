@@ -1,7 +1,8 @@
 """Rebuild of the Embodied Work Solutions site (Nov 29, 2026).
 Every page is generated from this one file: one head, one nav, one footer, one stylesheet.
 Rule: each idea appears in exactly one place."""
-import os  # run: python3 tools/build-site.py
+import os, hashlib  # run: python3 tools/build-site.py
+CSS_V = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "site.css"), "rb").read()).hexdigest()[:8]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
 SITE = 'https://embodiedworksolutions.com/'
 EMAIL = 'connect@embodiedworksolutions.com'
@@ -35,7 +36,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,700&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/site.css?v=20261203" />
+<link rel="stylesheet" href="assets/site.css?v={CSS_V}" />
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
