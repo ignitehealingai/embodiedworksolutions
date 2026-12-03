@@ -175,8 +175,8 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
         <figcaption><strong>In the trenches</strong>You see the next tree, and the next one, and the next.</figcaption>
       </figure>
       <div class="lens-arrow" aria-hidden="true">
-        <svg viewBox="0 0 140 100" width="140" height="100"><path d="M10 82 C 48 82, 74 64, 108 30" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M84 18 L128 10 L118 54 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>
         <span>Forward,<br>together</span>
+        <svg viewBox="0 0 140 100" width="140" height="100"><path d="M10 82 C 48 82, 74 64, 108 30" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M84 18 L128 10 L118 54 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>
       </div>
       <figure class="focus">
         <img src="assets/photos/clarity.webp" alt="A wide view from a mountain overlook: forested ridges stretching to the horizon" loading="lazy" width="900" height="675" />

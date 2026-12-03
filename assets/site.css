@@ -121,7 +121,8 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 .js .lens-pair .focus.in-focus img { filter: none; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .lens-pair .focus img { filter: none !important; transform: none !important; } }
 .lens-arrow { display: flex; flex-direction: column; align-items: center; gap: .5rem; color: var(--terracotta); text-align: center; }
-.lens-arrow span { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.2; color: var(--forest); }
+.lens-arrow span { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 1.6rem; line-height: 1.15; color: var(--forest); }
+.lens-arrow svg { margin-top: 1.5rem; }
 .lens .body { max-width: 760px; color: var(--text-mid); font-size: 1.08rem; }
 @media (max-width: 860px) {
   .lens-pair { grid-template-columns: 1fr; }
