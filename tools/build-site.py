@@ -371,7 +371,7 @@ stories = [
     ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with AI, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; it helps me see them. More in <a href="https://cracksandseeds.substack.com/p/ai-as-structured-reflection" target="_blank" rel="noopener">AI as Structured Reflection</a>.', 'Getting past the blank page on a plan, a project, or a big decision.'),
     ('My own habit-tracking app', 'I built an app to track habits I’m changing, designed around how my brain and body actually work.', 'Tracking what you want to build, in a way you’ll keep using.'),
     ('Learning new instruments', 'When I started learning new instruments, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
-    ('Tools for my kids’ schoolwork', 'I built a math practice app made for how one of my kids actually learns.', 'A tool shaped around one person’s needs, instead of a generic app.'),
+    ('Tools for my kids’ schoolwork', 'I built a math practice app made for how one of my kids actually learns. I wrote about building it in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-24-inside-the-lab" target="_blank" rel="noopener">Inside the Lab: How I Write With AI</a>.', 'A tool shaped around one person’s needs, instead of a generic app.'),
 ]
 stories_html = ''.join(f'\n      <article class="story"><h3>{t}</h3><p>{p}</p><p class="for"><strong>For you:</strong> {f}</p></article>' for t, p, f in stories)
 aifaq = [
