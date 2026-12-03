@@ -367,7 +367,7 @@ write('how-it-works.html', extra_head='<meta name="robots" content="noindex" />\
 # USING AI: why a person, real examples, commitments, questions
 # =====================================================================
 stories = [
-    ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with AI, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; it helps me see them.', 'Getting past the blank page on a plan, a project, or a big decision.'),
+    ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with AI, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; it helps me see them. More in <a href="https://cracksandseeds.substack.com/p/ai-as-structured-reflection" target="_blank" rel="noopener">AI as Structured Reflection</a>.', 'Getting past the blank page on a plan, a project, or a big decision.'),
     ('My own habit-tracking app', 'I built an app to track habits I’m changing, designed around how my brain and body actually work.', 'Tracking what you want to build, in a way you’ll keep using.'),
     ('Learning new instruments', 'When I started learning new instruments, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
     ('Tools for my kids’ schoolwork', 'I built a math practice app made for how one of my kids actually learns. I wrote about it on <a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Cracks &amp; Seeds</a>.', 'A tool shaped around one person’s needs, instead of a generic app.'),
@@ -376,10 +376,10 @@ stories_html = ''.join(f'\n      <article class="story"><h3>{t}</h3><p>{p}</p><p
 aifaq = [
     ('Do I have to use AI?', 'No. You’re always the one deciding, including where AI doesn’t belong.'),
     ('What happens to what I type into AI?', 'With most commercial tools, what you type may be kept or used to train future models, so I won’t promise “safe.” I’ll show you how to check what a tool keeps, help you decide what to share and what should stay yours, and point you to tools that run on your own computer when the work is tender or unfinished.'),
-    ('Can I trust what it tells me?', 'Not blindly. AI can be wrong and sound completely sure. You’ll practice checking it, so the judgment stays with you.'),
+    ('Can I trust what it tells me?', 'Not blindly. AI can be wrong and sound completely sure. You’ll practice checking it, so the judgment stays with you. I wrote about questioning what it gave me in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-26-why-i-used-ai" target="_blank" rel="noopener">Why I Used AI to Help Me With My Homework</a>.'),
     ('What about bias?', 'Bias in AI isn’t a glitch. It reflects whose stories got recorded and whose didn’t. We practice noticing where a tool flattens or misses people, and pushing back when it does.'),
     ('What about the climate cost, and jobs?', 'Both are real, and I won’t smooth them over. Using AI with care includes deciding where it’s worth the cost, and leaning into what only people can do: read a room, catch what the model missed, and make judgment calls that depend on the whole human context.'),
-    ('I’m skeptical of AI. Is this for me?', 'Yes. Especially you. The people who feel what’s wrong before they can name it are exactly who should be in the room. I wrote more in <a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Before You Decide You’re Against AI</a>.'),
+    ('I’m skeptical of AI. Is this for me?', 'Yes. Especially you. The people who feel what’s wrong before they can name it are exactly who should be in the room. I wrote more in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-23-before-you-decide" target="_blank" rel="noopener">Before You Decide You’re Against AI</a>.'),
 ]
 aifaq_html = ''.join(f'\n    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in aifaq)
 ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
@@ -402,6 +402,12 @@ ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
         <li>Turning a messy pile of notes into a plan</li>
         <li>Explaining something confusing in plain language</li>
         <li>Drafting the email you’ve been avoiding</li>
+        <li>Breaking a big project into first steps</li>
+        <li>Summarizing long documents or meeting notes</li>
+        <li>Comparing options before you decide</li>
+        <li>Practicing a hard conversation before you have it</li>
+        <li>Turning a rough idea into a first draft</li>
+        <li>Building a checklist or routine you’ll actually follow</li>
       </ul>
     </div>
   </div>
@@ -426,6 +432,28 @@ ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
         <p>I teach AI the way I approach any system: who does it serve, what does it ask of you, and what are you giving up to use it? Sometimes I’ll use AI to help build your solution. Sometimes I’ll recommend something simpler. The goal is to solve the problem, not to use AI for its own sake.</p>
         <p class="serif-line">You can ask AI for answers. I can help you figure out which questions matter.</p>
         <p style="margin-top:1.25rem">Leading AI adoption across a team? <a class="more" href="index.html#organizations">How I help organizations →</a></p>
+      </div>
+    </div>
+    <div class="two-col grounded" style="margin-top:3rem">
+      <div>
+        <h3>Staying grounded while you use it</h3>
+        <p>AI can quiet the noise or add to it. It can hand you ten answers when you needed one, and it’s easy to keep asking until you’re more scattered than when you started. We practice using it in a way that leaves you clearer, not more overwhelmed:</p>
+        <ul class="qlist">
+          <li>Know what you came for before you open it</li>
+          <li>Ask for one step at a time, not everything at once</li>
+          <li>Notice your body: tight shoulders, held breath, “just one more question”</li>
+          <li>Stop when you’ve got what you need, or when you’re spinning</li>
+          <li>Push back. AI agrees easily, and your no matters</li>
+          <li>Take what helps and leave the rest</li>
+        </ul>
+      </div>
+      <div>
+        <h3>More on this from Cracks &amp; Seeds</h3>
+        <ul class="res">
+          <li><a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-20-sometimes-its" target="_blank" rel="noopener">Sometimes It’s Just Hummus</a>. AI, overwhelm, and the small pause before I react.</li>
+          <li><a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-22-i-tried-to-switch" target="_blank" rel="noopener">I Tried to Switch from ChatGPT to Claude</a>. Why different AI tools feel different in the body.</li>
+          <li><a href="https://cracksandseeds.substack.com/p/the-believable-no" target="_blank" rel="noopener">The Believable No</a>. Consent, repair, and the AI that never refuses us.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -514,6 +542,7 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
       <p>The idea at the center of my work is simple: systems work when they align with our nervous systems. Every plan, tool, or system we build gets the same test: does it help you stay steady, connected to yourself, and in charge of how you use it?</p>
       <p>So we start with you, not your calendar. Drawing on clinical social work training and years of embodiment work, I pay attention to how you’re feeling and where you’re getting stuck, and I may ask about your well-being and the support around you. When a step feels hard, we get curious about it. Maybe it becomes smaller. Maybe we take it together. Maybe someone else is the right person for it.</p>
       <p class="serif-line">People first. Tools second.</p>
+      <p class="muted" style="margin-top:1rem">Where the framework came from: <a href="https://cracksandseeds.substack.com/p/the-cracks-we-dont-see" target="_blank" rel="noopener">The Cracks We Don’t See</a> on Cracks &amp; Seeds.</p>
     </div>
   </div>
 </section>
@@ -529,8 +558,8 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
         <li><strong>3+ years of daily AI use at work</strong> · Copilot, ChatGPT, Claude, Gemini</li>
         <li><strong>Responsible Generative AI</strong> · University of Michigan</li>
         <li><strong>Generative AI for Project Managers</strong> · IBM</li>
-        <li><strong>Change Leadership &amp; Org Development</strong> · Georgetown</li>
-        <li><strong>Diversity, Equity &amp; Inclusion</strong> · Georgetown · CDE®</li>
+        <li><strong>Change Leadership &amp; Org Development</strong> · Georgetown executive certificate (6–7 months)</li>
+        <li><strong>Diversity, Equity &amp; Inclusion</strong> · Georgetown executive certificate (6–7 months) · CDE®</li>
         <li><strong>Certified ScrumMaster</strong> (CSM®)</li>
         <li><strong>MSW, BS Business, BA Psychology</strong> · UNC-Chapel Hill</li>
         <li><strong>Founder</strong> · Embodied Work Solutions, LLC</li>
