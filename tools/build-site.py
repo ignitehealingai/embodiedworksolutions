@@ -138,7 +138,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
     <h1>You’re doing the work of five people. <em>Let’s fix that.</em></h1>
     <p class="lede">An outside perspective. A practical plan. A partner in getting it done.</p>
     <div class="actions">
-      <a href="contact.html" class="btn warm">Schedule a free consultation ↗</a>
+      <a href="contact.html" class="btn warm">Book your free consult ↗</a>
       <a href="#help" class="btn ghost">See how I can help</a>
     </div>
   </div>
@@ -203,7 +203,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
             <li><span class="who">The business owner with scattered systems</span><span class="q">Are your tools working together, or are you holding everything together?</span>We connect, organize, simplify, and automate.</li>
             <li><span class="who">The AI-curious</span><span class="q">Let’s take the mystery out of AI.</span>Hands-on, at your pace, with examples from your own life.</li>
           </ul>
-          <div class="foot"><a href="contact.html" class="btn warm">Schedule a free consultation ↗</a></div>
+          <div class="foot"><a href="contact.html" class="btn warm">Get your time back ↗</a></div>
         </div>
       </article>
       <article class="half org" id="organizations">
@@ -221,7 +221,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
             <li>Process improvement</li>
           </ul>
           <p class="cred">Twenty years working between technical teams and the people who use what they build, as a project manager, business analyst, and change leader. Engagements are scoped and quoted per project.</p>
-          <div class="foot"><a href="{mail('Organizational consulting inquiry')}" class="btn">Talk about your organization ↗</a></div>
+          <div class="foot"><a href="{mail('Organizational consulting inquiry')}" class="btn">Plan a smoother rollout ↗</a></div>
         </div>
       </article>
     </div>
@@ -258,7 +258,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
     <h2>What have you been trying to figure out on your own?</h2>
     <p>Bring me the messy middle: the scattered notes, the half-finished plan, the idea you can’t stop thinking about. You don’t need to know which service you need.</p>
     <p class="serif-line">We can start wherever you are.</p>
-    <div class="actions"><a href="contact.html" class="btn light">Schedule a free consultation ↗</a></div>
+    <div class="actions"><a href="contact.html" class="btn light">Let’s untangle it ↗</a></div>
     <p class="refer">Know someone who could use this? <a href="{mail('A referral')}">Send them my way.</a></p>
   </div>
 </section>
@@ -551,7 +551,7 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
   </div>
 </section>
 
-''' + cta_band('Want to work together?')
+''' + cta_band('Want to work together?', 'Start with a free call')
 write('about.html', 'About SK · Project Manager, Business Analyst &amp; AI Educator · Embodied Work Solutions',
       'I’m SK: a thinking partner and implementation partner with 20+ years in technology, project management, business analysis, and organizational change.', about)
 
