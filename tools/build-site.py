@@ -202,6 +202,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
             <li><span class="who">The overwhelmed entrepreneur</span><span class="q">What could you accomplish if you didn’t have to do it all yourself?</span>We turn the idea into a plan and work through it together.</li>
             <li><span class="who">The person with scattered systems</span><span class="q">Are your tools working together, or are you holding everything together?</span>We connect, organize, simplify, and automate.</li>
             <li><span class="who">The AI-curious</span><span class="q">Let’s take the mystery out of AI.</span>Hands-on, at your pace, with examples from your own life.</li>
+            <li><span class="who">Bringing your vision to life</span><span class="q">What kinds of projects do you help with?</span>Big or small, work or personal. A business plan, a client onboarding process, a searchable library of everything you’ve collected, a care plan for an aging parent, a meal plan that fits your week. Not sure it counts? Ask.</li>
           </ul>
           <div class="foot"><a href="contact.html" class="btn warm">Get your time back ↗</a></div>
         </div>
@@ -221,6 +222,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
             <li>Process improvement</li>
           </ul>
           <p class="cred">Twenty years working between technical teams and the people who use what they build, as a project manager, business analyst, and change leader. Engagements are scoped and quoted per project.</p>
+          <p class="cred">Why the body belongs in leadership, too: <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-18-practicing-leadership" target="_blank" rel="noopener">Practicing Leadership in a Zoo</a>.</p>
           <div class="foot"><a href="{mail('Organizational consulting inquiry')}" class="btn">Bring everyone along ↗</a></div>
         </div>
       </article>
@@ -297,7 +299,6 @@ verbs = [
 ]
 verbs_html = ''.join(f'\n      <div class="verb"><span class="v">{v}</span><div><h3>{h}</h3><p>{p}</p></div></div>' for v, h, p in verbs)
 faq = [
-    ('What kinds of projects do you help with?', 'Big or small, work or personal. A business plan, a client onboarding process, a searchable library of everything you’ve collected, a care plan for an aging parent, a meal plan that fits your week. Not sure it counts? Ask.'),
     ('I’ve started and stopped this before. Is that a problem?', 'Not at all. Most people come to me after a few false starts. We look at what got in the way and build a plan that fits your life this time. And if life gets in the way partway through, we adjust or pause. Pausing isn’t failing.'),
     ('Will you do the work for me, or teach me to do it?', 'Either, or both. Sometimes I build it, sometimes we build it together, and sometimes I guide you through it. Either way, you leave understanding it and able to keep it going.'),
     ('Does this work for neurodivergent folks?', 'A lot of what we do supports executive functioning: getting started, breaking big goals into steps, keeping track of the pieces, and holding priorities when life gets full. That’s why this approach often clicks for neurodivergent folks.'),
@@ -370,7 +371,7 @@ stories = [
     ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with AI, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; it helps me see them. More in <a href="https://cracksandseeds.substack.com/p/ai-as-structured-reflection" target="_blank" rel="noopener">AI as Structured Reflection</a>.', 'Getting past the blank page on a plan, a project, or a big decision.'),
     ('My own habit-tracking app', 'I built an app to track habits I’m changing, designed around how my brain and body actually work.', 'Tracking what you want to build, in a way you’ll keep using.'),
     ('Learning new instruments', 'When I started learning new instruments, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
-    ('Tools for my kids’ schoolwork', 'I built a math practice app made for how one of my kids actually learns. I wrote about it on <a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Cracks &amp; Seeds</a>.', 'A tool shaped around one person’s needs, instead of a generic app.'),
+    ('Tools for my kids’ schoolwork', 'I built a math practice app made for how one of my kids actually learns.', 'A tool shaped around one person’s needs, instead of a generic app.'),
 ]
 stories_html = ''.join(f'\n      <article class="story"><h3>{t}</h3><p>{p}</p><p class="for"><strong>For you:</strong> {f}</p></article>' for t, p, f in stories)
 aifaq = [
