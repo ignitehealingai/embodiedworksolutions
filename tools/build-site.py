@@ -372,7 +372,7 @@ write('how-it-works.html', extra_head='<meta name="robots" content="noindex" />\
 stories = [
     ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with ChatGPT, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; AI helps me see them more clearly. More in <a href="https://cracksandseeds.substack.com/p/ai-as-structured-reflection" target="_blank" rel="noopener">AI as Structured Reflection</a>.', 'Getting past the blank page on a plan, a project, or a big decision.'),
     ('Building my own apps', 'I use Claude to build apps around how we actually live. Two recent examples: a habit tracker designed around how my brain and body work, and a math practice app made for how one of my kids learns. I wrote about building it in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-24-inside-the-lab" target="_blank" rel="noopener">Inside the Lab: How I Write With AI</a>.', 'A tool shaped and customized around your needs, instead of a generic app.'),
-    ('Learning something new', 'When I started learning to play new instruments, AI became a patient practice partner. It explained what I didn’t understand by connecting it to things I already knew, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
+    ('Learning something new', 'When I started learning to play new instruments, AI became a patient practice partner. I asked it to explain what I didn’t understand by connecting it to things I already knew, as many times as I needed, and it helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
     ('Prioritizing my work day', 'At work, with my careful oversight and guidance, Copilot pulls together my relevant chats, emails, calendar events, meeting notes, and project context. It helps me quickly prioritize my next steps, first thing in the morning and throughout the day.', 'Starting the day knowing what matters, instead of digging through notes and email.'),
 ]
 stories_html = ''.join(f'\n      <article class="story"><h3>{t}</h3><p>{p}</p><p class="for"><strong>For you:</strong> {f}</p></article>' for t, p, f in stories)
@@ -529,9 +529,9 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
       <p>What I love most is helping people bring their visions to life, find more ease in how they work, and see possibilities they couldn’t see before.</p>
       <h3 class="serif-line">What sets me apart</h3>
       <ul class="heartlist">
-        <li>I see connections where they might not be obvious</li>
+        
         <li>I translate between technology and the people using it</li><li>I tune into your body’s signals, like facial expressions, changes in tone, and small gestures that hint at what’s getting in your way</li>
-        <li>I help you hold a lot at once, without making you feel behind</li><li>I build the solution with you and refine it over time</li><li>I explore resistance with curiosity</li>
+        <li>I help you hold a lot at once, without making you feel behind</li><li>I build the solution with you, and we refine it over time</li><li>I explore resistance with curiosity</li>
       </ul>
     </div>
   </div>
