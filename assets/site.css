@@ -307,3 +307,30 @@ footer .tagline { font-family: var(--serif); font-style: italic; font-size: 1.15
 .start .eyebrow { color: var(--terracotta); }
 .home-contact h2 { font-size: clamp(2.5rem, 5.4vw, 4.1rem); }
 .home-contact .refer { margin-top: 1.5rem; font-size: 1.15rem; font-weight: 700; color: #fff; }
+
+/* ===== Type scale (Dec 4 readability pass) =====
+   Serif (Cormorant): page title 60 · section heading 44 · card title 32 · accent line 24
+   Sans (Lato): in-section heading 20 bold · body 18 · supporting text 17 · labels 15–16 caps · fine print 15 */
+body { font-size: 18px; line-height: 1.6; }
+h1, .home-contact h2 { font-size: clamp(2.4rem, 5vw, 3.75rem); }
+h2, .vacation h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
+.half h3.title, .path h3, .lens h2, .tired-box h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); }
+.serif-line, .home-hero .lede, .half .subhead { font-size: clamp(1.3rem, 2.2vw, 1.5rem); }
+.tired-box .answer { font-size: clamp(2rem, 3.6vw, 2.75rem); }
+h3, .types .q, .faq summary { font-size: 1.25rem; }
+.lede, .vacation .sub, .lens .body { font-size: 1.15rem; }
+.lens .body { max-width: 680px; }
+.types li, .half .cred, .card p, .story p, .creds li, .res li, .verb p, .steps p, .checklist li, .facts li, .lens-pair figcaption, .reasons li { font-size: 1.0625rem; }
+.eyebrow { font-size: 1rem; letter-spacing: .12em; }
+.types .who, .card .tag, .path .tag { font-size: .9375rem; letter-spacing: .12em; }
+.note, .page-hero .fine, .micro, footer { font-size: .95rem; }
+.page-hero .fine { color: rgba(255,255,255,.9); }
+.btn { font-size: 16px; }
+.nav-links a { font-size: 16px; }
+.nav-links .btn { font-size: 15px; }
+/* focus ring visible on light backgrounds too */
+:focus-visible { outline-color: var(--forest); }
+.photo-hero :focus-visible, .dark :focus-visible, .cta-band :focus-visible, footer :focus-visible, .tired-box :focus-visible { outline-color: var(--honey); }
+.lens-arrow span, .lens-pair figcaption strong { font-size: 1.5rem; }
+.tired-list li { font-size: 1.25rem; }
+.story h3, .steps h3, .verb h3 { font-size: 1.25rem; }
