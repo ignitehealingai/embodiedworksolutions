@@ -509,7 +509,7 @@ write('ai.html', 'Staying Human with AI · Personalized AI Training &amp; Respon
 # ABOUT: the thread, how I work (RCSD), credentials
 # =====================================================================
 about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
-                  'I’m an intuitive project manager: a thinking partner and an implementation partner.',
+                  'I’m an intuitive project manager. I help you think it through, and then I help you get it done.',
                   figure='<figure class="round"><img src="assets/photos/sk-headshot.webp" alt="SK smiling warmly, with swept-up copper hair and navy glasses, in a navy blazer and light blue shirt" width="720" height="720" fetchpriority="high" /></figure>') + f'''
 <main id="main">
 
@@ -518,8 +518,10 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
     <div>
       <p class="eyebrow">The common thread</p>
       <h2>I see how things connect.</h2>
-      <p>My career has taken me through technology, business analysis, project management, organizational change, social work, psychology, coaching, and human-centered design. For a long time I thought those were separate interests. They share a thread.</p>
-      <p>I notice patterns, dependencies, and what’s quietly getting in the way, and I can hold a lot of threads at once without losing the details. I learn unfamiliar systems quickly. And I love the moment when something that felt impossible becomes manageable, because we finally understand the problem and know what to do first.</p>
+      <p>Whether I’m leading a technology rollout, sitting with someone in a hard moment, teaching a friend a new tool, or building an app for one of my kids, the work comes down to the same things: noticing what’s really happening, finding what’s in the way, and taking the next step together.</p>
+      <p>For more than twenty years I’ve done that work in a lot of different rooms: as a project manager, business analyst, and change leader in technology; through clinical social work training, public health, and DEI work; and in years of embodiment practice. For a long time I thought those were separate interests. They share a thread.</p>
+      <p>I’m also a lifelong learner. Playing electric bass and then drums, clogging, writing <a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Cracks &amp; Seeds</a>, building my own apps with AI: every new thing reminds me what it feels like to be a beginner. That’s why I teach at your pace, without shame.</p>
+      <p>What I love most is helping people see possibilities they can’t yet see for themselves, and then building the path there with them.</p>
       <h3 class="serif-line">What sets me apart</h3>
       <ul class="heartlist">
         <li>I see the big picture without losing the details</li><li>I find the real problem, not just the symptoms</li>
@@ -537,18 +539,20 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
       <p class="eyebrow">How I work</p>
       <h2>Regulation-Centered System Design™</h2>
       <p>The idea at the center of my work is simple: systems work when they align with our nervous systems. Every plan, tool, or system we build gets the same test: does it help you stay steady, connected to yourself, and in charge of how you use it?</p>
-      <p>So we start with you, not your calendar. I’m trained in clinical social work and I’ve done years of embodiment work. So I pay attention to how you’re feeling and where you’re getting stuck, and I may ask about your well-being and the support around you. When a step feels hard, we get curious about it. Maybe it becomes smaller. Maybe we take it together. Maybe someone else is the right person for it.</p>
-      <ul class="principles">
-        <li><strong>Body before system.</strong> Energy and focus rise and fall. We plan for that instead of fighting it.</li>
-        <li><strong>Friction is information.</strong> When a system keeps breaking down, it tells us what to change, not what’s wrong with you.</li>
-        <li><strong>We steady each other.</strong> Connection is part of the system: check-ins, walking meetings, shared rhythms.</li>
-        <li><strong>Data for care, not control.</strong> Trackers and dashboards are mirrors, not report cards.</li>
-        <li><strong>Joy counts.</strong> Small rewards that feel good keep a system going longer than willpower does.</li>
-      </ul>
+      <p>So we start with you, not your calendar. I pay attention to how you’re feeling and where you’re getting stuck, and I may ask about your well-being and the support around you. When a step feels hard, we get curious about it. Maybe it becomes smaller. Maybe we take it together. Maybe someone else is the right person for it.</p>
       <p>I use it with individuals and families, with teams and organizations, and in how I think about designing technology and AI.</p>
       <p class="serif-line">People first. Tools second.</p>
       <p class="muted" style="margin-top:1rem">Where the framework came from: <a href="https://cracksandseeds.substack.com/p/the-cracks-we-dont-see" target="_blank" rel="noopener">The Cracks We Don’t See</a> on Cracks &amp; Seeds.</p>
     </div>
+  </div>
+  <div class="wrap">
+    <ul class="principles">
+      <li><strong>Body before system.</strong> Energy and focus rise and fall. We plan for that instead of fighting it.</li>
+      <li><strong>Friction is information.</strong> When a system keeps breaking down, it tells us what to change, not what’s wrong with you.</li>
+      <li><strong>We steady each other.</strong> Connection is part of the system: check-ins, walking meetings, shared rhythms.</li>
+      <li><strong>Data for care, not control.</strong> Trackers and dashboards are mirrors, not report cards.</li>
+      <li><strong>Joy counts.</strong> Small rewards that feel good keep a system going longer than willpower does.</li>
+    </ul>
   </div>
 </section>
 

@@ -345,3 +345,8 @@ h3, .types .q, .faq summary { font-size: 1.25rem; }
 .principles li { font-size: 1.0625rem; padding: .7rem 0; border-top: 1px solid var(--line, #dde3dc); }
 .principles li:last-child { border-bottom: 1px solid var(--line, #dde3dc); }
 .principles strong { color: var(--forest); }
+#rcsd .principles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; margin: 3rem 0 0; }
+#rcsd .principles li, #rcsd .principles li:last-child { border: 0; border-top: 3px solid var(--terracotta); background: rgba(255,255,255,.6); border-radius: 0 0 10px 10px; padding: 1.1rem 1.1rem 1.25rem; }
+#rcsd .principles strong { display: block; font-size: 1.1rem; margin-bottom: .35rem; }
+@media (max-width: 1000px) { #rcsd .principles { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { #rcsd .principles { grid-template-columns: 1fr; } }
