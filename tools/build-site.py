@@ -184,7 +184,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
         <figcaption><strong>At the overlook</strong>You see the shape of the land, and where the paths actually lead.</figcaption>
       </figure>
     </div>
-    <p class="body">A friend can help you think it through, but they come with history, opinions, and their own stake in what you decide. I bring a fresh perspective with no strings attached. I spot how the pieces connect, what’s really in the way, and what needs to happen first.</p>
+    <p class="body">You’ve probably had a friend sort out in thirty minutes something you’d been struggling with for weeks. That’s the power of an outside view. But a friend comes with history, opinions, and their own stake in what you decide. I bring a fresh perspective with no strings attached. I spot how the pieces connect, what’s really in the way, and what needs to happen first.</p>
     <p class="serif-line">I don’t just help you figure it out. I help you do it.</p>
   </div>
 </section>
@@ -301,10 +301,10 @@ verbs = [
 verbs_html = ''.join(f'\n      <div class="verb"><span class="v">{v}</span><div><h3>{h}</h3><p>{p}</p></div></div>' for v, h, p in verbs)
 faq = [
     ('What happens after our first conversation?', 'If it feels like a fit, we start with Finding the Start Button. In 90 minutes we get clear on your goals and your next step. From there, you can take it on your own, or I’ll prepare a proposal to make sure we’re aligned on your goals, our plan, and any assumptions. Projects are scoped and agreed on before we start, so there are no surprises.'),
+    ('What does “embodied” mean?', 'It means we pay attention to your body, not just your to-do list. Your energy, your stress, and the moments you tense up or light up all tell us something. Every session starts with a few minutes to get grounded and present, and we use what your body tells us to build plans you can actually live with.'),
     ('I’ve started and stopped this before. Is that a problem?', 'Not at all. Most people come to me after a few false starts. We look at what got in the way and build a plan that fits your life this time. And if life gets in the way partway through, we adjust or pause. Pausing isn’t failing.'),
     ('Will you do the work for me, or teach me to do it?', 'Either, or both. Sometimes I build it, sometimes we build it together, and sometimes I guide you through it. Either way, you leave understanding it and able to keep it going.'),
     ('Does this work for neurodivergent folks?', 'A lot of what we do is the hard part of starting: getting going, breaking big goals into steps, keeping track of the pieces, and holding priorities when life gets full. That’s why this approach often clicks for neurodivergent folks.'),
-    ('Will you understand my field?', 'You’re the expert in your subject, and I learn what I need as we go. When your project calls for a specialist, I’ll help you find one.'),
 ]
 faq_html = ''.join(f'\n    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
 how = page_hero('header-how.webp', 'How it works', 'From stuck to moving.',
@@ -371,8 +371,8 @@ write('how-it-works.html', extra_head='<meta name="robots" content="noindex" />\
 # =====================================================================
 stories = [
     ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with ChatGPT, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; AI helps me see them more clearly. More in <a href="https://cracksandseeds.substack.com/p/ai-as-structured-reflection" target="_blank" rel="noopener">AI as Structured Reflection</a>.', 'Getting past the blank page on a plan, a project, or a big decision.'),
-    ('Building my own apps', 'I use Claude to build apps around how we actually live. Two recent examples: a habit tracker designed around how my brain and body work, and a math practice app made for how one of my kids learns. I wrote about building it in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-24-inside-the-lab" target="_blank" rel="noopener">Inside the Lab: How I Write With AI</a>.', 'A tool shaped around your needs, instead of a generic app.'),
-    ('Learning something new', 'When I started learning to play new instruments, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
+    ('Building my own apps', 'I use Claude to build apps around how we actually live. Two recent examples: a habit tracker designed around how my brain and body work, and a math practice app made for how one of my kids learns. I wrote about building it in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-24-inside-the-lab" target="_blank" rel="noopener">Inside the Lab: How I Write With AI</a>.', 'A tool shaped and customized around your needs, instead of a generic app.'),
+    ('Learning something new', 'When I started learning to play new instruments, AI became a patient practice partner. It explained what I didn’t understand by connecting it to things I already knew, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
     ('Prioritizing my work day', 'At work, with my careful oversight and guidance, Copilot pulls together my relevant chats, emails, calendar events, meeting notes, and project context. It helps me quickly prioritize my next steps, first thing in the morning and throughout the day.', 'Starting the day knowing what matters, instead of digging through notes and email.'),
 ]
 stories_html = ''.join(f'\n      <article class="story"><h3>{t}</h3><p>{p}</p><p class="for"><strong>For you:</strong> {f}</p></article>' for t, p, f in stories)
@@ -409,7 +409,7 @@ ai = page_hero('ai.webp', 'Staying human with AI', 'Let’s take the mystery out
         <li>Comparing options before you decide</li>
         <li>Practicing a hard conversation before you have it</li>
         <li>Turning a rough idea into a first draft</li>
-        <li>Building a checklist or routine you’ll actually follow</li>
+        <li>Refining a checklist or routine you’ll actually follow</li>
       </ul>
     </div>
   </div>
@@ -523,15 +523,15 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
     <div>
       <p class="eyebrow">The common thread</p>
       <h2>I see how things connect.</h2>
-      <p>Whether I’m leading a technology rollout, sitting with someone in a hard moment, teaching a friend a new tool, or building an app for one of my kids, the work comes down to the same things: noticing what’s really happening, finding what’s in the way, and taking the next step together.</p>
+      <p>Whether I’m leading a technology rollout, sitting with a friend in a hard moment, teaching someone a new tool, or building an app for one of my kids, the work comes down to the same things: noticing what’s really happening, making connections, finding what’s in the way, and taking the next step together.</p>
       <p>For more than twenty years I’ve done that work in a lot of different rooms: as a project manager, business analyst, and change leader in technology; through clinical social work training, public health, and DEI work; and through years of practicing and teaching embodiment. For a long time those felt like separate parts of my life. Now I see the thread that runs through all of them: pattern recognition. I notice how people, tools, and systems affect each other, and where a small change will make the biggest difference.</p>
       <p>I’m also a lifelong learner. This past year I taught myself bass and drums well enough to play on stage, and it reminded me what being a beginner really takes: daily practice, visual reminders, small wins, and getting body and mind to work together. That’s how I teach, too.</p>
       <p>What I love most is helping people bring their visions to life, find more ease in how they work, and see possibilities they couldn’t see before.</p>
       <h3 class="serif-line">What sets me apart</h3>
       <ul class="heartlist">
         <li>I see connections where they might not be obvious</li>
-        <li>I translate between technology and the people using it</li><li>I learn unfamiliar tools and systems fast</li>
-        <li>I help you hold a lot at once, without making you feel behind</li><li>I build the solution with you, not just recommend it</li><li>I explore resistance with curiosity</li>
+        <li>I translate between technology and the people using it</li><li>I tune into your body’s signals, like facial expressions, changes in tone, and small gestures that hint at what’s getting in your way</li>
+        <li>I help you hold a lot at once, without making you feel behind</li><li>I build the solution with you and refine it over time</li><li>I explore resistance with curiosity</li>
       </ul>
     </div>
   </div>
@@ -544,19 +544,20 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
       <p class="eyebrow">How I work</p>
       <h2>Regulation-Centered System Design™</h2>
       <p>The idea at the center of my work is simple: systems work when they align with our nervous systems. Every plan, tool, or system we build gets the same test: does it help you stay steady, connected to yourself, and in charge of how you use it?</p>
-      <p>So we start with you, not your calendar. I pay attention to how you’re feeling and where you’re getting stuck, and I may ask about your well-being and the support around you. When a step feels hard, we get curious about it. Maybe it becomes smaller. Maybe we take it together. Maybe someone else is the right person for it.</p>
-      <p>I use it with individuals and families, with teams and organizations, and in how I think about designing technology and AI.</p>
+      <p>So we start with you, not your calendar. I pay attention to how you’re feeling and where you’re getting stuck, and I may ask about your well-being and the support around you. When a step feels hard, we get curious about it. Maybe the first step gets smaller. Maybe we take it together. Maybe someone else is the right person for it.</p>
+      <p>I use it with individuals and families, with teams and organizations, and in how I think about designing technology solutions and working with AI.</p>
       <p class="muted" style="margin-top:1rem">Where the framework came from: <a href="https://cracksandseeds.substack.com/p/the-cracks-we-dont-see" target="_blank" rel="noopener">The Cracks We Don’t See</a> on Cracks &amp; Seeds.</p>
     </div>
   </div>
   <div class="wrap">
     <p class="serif-line principles-lead">People first. Tools second.</p>
     <ul class="principles">
-      <li><strong>Body before system.</strong> Energy and focus rise and fall. We plan for that instead of fighting it.</li>
+      <li><strong>Body before system.</strong> Our energy and focus rise and fall. We plan for that instead of fighting it.</li>
       <li><strong>Friction is information.</strong> When a system keeps breaking down, it tells us what to change, not what’s wrong with you.</li>
       <li><strong>We steady each other.</strong> Working side by side and checking in makes hard things easier. We settle faster in good company.</li>
-      <li><strong>Data for care, not control.</strong> Trackers and dashboards are mirrors, not report cards.</li>
-      <li><strong>Joy counts.</strong> Small rewards that feel good keep a system going longer than willpower does.</li>
+      <li><strong>Data for care, not control.</strong> Your trackers and dashboards are mirrors, not report cards.</li>
+      <li><strong>Joy counts.</strong> Small rewards that feel good keep you going longer than willpower does.</li>
+      <li><strong>Pausing isn’t failing.</strong> Building something sustainable is success. Stopping on purpose lets you come back.</li>
     </ul>
   </div>
 </section>
@@ -564,7 +565,7 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
 <section class="band" id="credentials">
   <div class="wrap split">
     <div>
-      <h2>What I bring</h2>
+      <h2>My background</h2>
       <p class="lede">You bring your ideas, your knowledge, what you’re great at. I bring the structure to hold it. Together, we alchemize it into what you set out to do.</p>
       <p class="serif-line" style="margin:0 0 1.5rem">Your magic sauce, plus structure.</p>
       <ul class="creds">

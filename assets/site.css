@@ -359,3 +359,6 @@ h3, .types .q, .faq summary { font-size: 1.25rem; }
 .start-steps li { counter-increment: step; position: relative; padding: .7rem 0 .7rem 3rem; font-size: 1.0625rem; border-top: 1px solid var(--line, #dde3dc); }
 .start-steps li::before { content: counter(step); position: absolute; left: 0; top: .6rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--forest); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 1rem; }
 .start-steps strong { color: var(--forest); }
+#rcsd .principles { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1000px) { #rcsd .principles { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { #rcsd .principles { grid-template-columns: 1fr; } }
