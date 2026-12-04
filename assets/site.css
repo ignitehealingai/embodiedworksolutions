@@ -305,3 +305,5 @@ footer .tagline { font-family: var(--serif); font-style: italic; font-size: 1.15
 .lens-pair { grid-template-columns: 1fr 150px 1fr; }
 @media (max-width: 860px) { .lens-pair { grid-template-columns: 1fr; } .lens-arrow svg { width: 80px; height: 58px; } }
 .start .eyebrow { color: var(--terracotta); }
+.home-contact h2 { font-size: clamp(2.5rem, 5.4vw, 4.1rem); }
+.home-contact .refer { margin-top: 1.5rem; font-size: 1.15rem; font-weight: 700; color: #fff; }

@@ -43,7 +43,7 @@ def head(title, desc, path):
 <a class="skip" href="#main">Skip to content</a>
 '''
 
-NAV_ITEMS = [('index.html', 'Home'), ('ai.html', 'Using AI'), ('about.html', 'About'), ('contact.html', 'Free consultation')]
+NAV_ITEMS = [('index.html', 'Home'), ('ai.html', 'Using AI'), ('about.html', 'About'), ('index.html#contact', 'Free consultation')]
 
 def nav(cur):
     c = lambda f: ' aria-current="page"' if f == cur else ''
@@ -53,7 +53,7 @@ def nav(cur):
   <div class="wrap">
     <a href="index.html" class="brand" aria-label="Embodied Work Solutions, home"><img src="assets/leaf.webp" alt="" width="96" height="109" /><span>Embodied Work<br><em>Solutions</em></span></a>
     <ul class="nav-links">{desk}
-      <li><a href="contact.html" class="btn"{c('contact.html')}>Free consultation ↗</a></li>
+      <li><a href="index.html#contact" class="btn">Free consultation ↗</a></li>
     </ul>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
@@ -71,7 +71,7 @@ FOOT = f'''<footer>
     <div class="foot-row">
       <span><a href="mailto:{EMAIL}">{EMAIL}</a><br>Online, and in person around Chapel Hill &amp; the Triangle, NC</span>
       <div class="foot-links">
-        <a href="ai.html">Using AI</a><a href="about.html">About</a><a href="contact.html">Free consultation</a>
+        <a href="ai.html">Using AI</a><a href="about.html">About</a><a href="index.html#contact">Free consultation</a>
         <a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Writing: Cracks &amp; Seeds</a>
       </div>
       <span>© 2026 Embodied Work Solutions, LLC</span>
@@ -116,7 +116,7 @@ def page_hero(img, eyebrow, h1, lede, extra='', figure=''):
 </header>
 '''
 
-def cta_band(h2, btn='Schedule a free consultation', href='contact.html'):
+def cta_band(h2, btn='Schedule a free consultation', href='index.html#contact'):
     return f'''<section class="cta-band">
   <div class="wrap narrow">
     <h2>{h2}</h2>
@@ -139,7 +139,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
     <h1>You’re doing the work of five people. <em>Let’s fix that.</em></h1>
     <p class="lede">An outside perspective. A practical plan. A partner in getting it done.</p>
     <div class="actions">
-      <a href="contact.html" class="btn warm">Book your free consult ↗</a>
+      <a href="index.html#contact" class="btn warm">Book your free consult ↗</a>
       <a href="#help" class="btn ghost">See how I can help</a>
     </div>
   </div>
@@ -205,7 +205,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
             <li><span class="who">The AI-curious</span><span class="q">Let’s take the mystery out of AI.</span>Hands-on, at your pace, with examples from your own life.</li>
             <li><span class="who">Bringing your vision to life</span><span class="q">What kinds of projects do you help with?</span>Big or small, work or personal. A business plan, a client onboarding process, a searchable library of everything you’ve collected, a care plan for an aging parent, a meal plan that fits your week. Not sure it counts? Ask.</li>
           </ul>
-          <div class="foot"><a href="contact.html" class="btn warm">Get your time back ↗</a></div>
+          <div class="foot"><a href="index.html#contact" class="btn warm">Get your time back ↗</a></div>
         </div>
       </article>
       <article class="half org" id="organizations">
@@ -241,7 +241,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
         <p class="tag">Free consultation</p>
         <h3>Curious if we’re a good fit?</h3>
         <p>Tell me what’s going on, and we’ll see whether I can help. No cost, no commitment.</p>
-        <a href="contact.html" class="btn">See if we’re a fit ↗</a>
+        <a href="index.html#contact" class="btn">See if we’re a fit ↗</a>
       </article>
       <article class="path ready">
         <p class="tag">Finding the Start Button · $99</p>
@@ -253,13 +253,17 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
   </div>
 </section>
 
-<section class="photo-hero band closing" {bg('systems.webp', .80, .86, '5,38,28')}>
-  <div class="wrap">
-    <h2>What have you been trying to figure out on your own?</h2>
-    <p>Bring me the messy middle: the scattered notes, the half-finished plan, the idea you can’t stop thinking about. You don’t need to know which service you need.</p>
-    <p class="serif-line">We can start wherever you are.</p>
-    <div class="actions"><a href="contact.html" class="btn light">Let’s untangle it ↗</a></div>
-    <p class="refer">Know someone who could use this? <a href="{mail('A referral')}">Send them my way.</a></p>
+<section class="photo-hero page-hero home-contact" id="contact" {bg('header-contact.webp', .68, .62)}>
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Free consultation</p>
+      <h2>Your first conversation <em>is free.</em></h2>
+      <p class="lede">Tell me what’s going on, and we’ll figure out together whether I can help.</p>
+      <div class="actions"><a href="{mail('Free consultation')}" class="btn warm">Schedule now ↗</a></div>
+      <p class="fine">Online, or in person around the Triangle (travel fee applies). Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <p class="refer">Know someone who could use this? <a href="{mail('A referral')}">Send them my way.</a></p>
+    </div>
+    <figure><img src="assets/photos/contact-conversation.webp" alt="Two women talking at a small table by a sunny window" width="1200" height="900" loading="lazy" /></figure>
   </div>
 </section>
 </main>
@@ -386,7 +390,7 @@ aifaq = [
 aifaq_html = ''.join(f'\n    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in aifaq)
 ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
                'Hands-on, shame-free help to learn what AI can actually do for you, and adoption support for teams. Judgment, consent, and care stay human.',
-               extra='\n      <div class="actions"><a href="contact.html" class="btn warm">Bring me your AI questions ↗</a></div>',
+               extra='\n      <div class="actions"><a href="index.html#contact" class="btn warm">Bring me your AI questions ↗</a></div>',
                figure='<figure><img src="assets/photos/home-ageing-better.webp" style="object-position:center 25%" alt="A woman with white hair and glasses smiles while talking on the phone at an outdoor table, her laptop open in front of her" width="960" height="1200" fetchpriority="high" /></figure>') + f'''
 <main id="main">
 
@@ -583,40 +587,8 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
 write('about.html', 'About SK · Project Manager, Business Analyst &amp; AI Educator · Embodied Work Solutions',
       'I’m SK: a thinking partner and implementation partner with 20+ years in technology, project management, business analysis, and organizational change.', about)
 
-# =====================================================================
-# CONTACT
-# =====================================================================
-reasons = [
-    ('Free consultation', 'I’m not sure what I need', 'Start with a free consultation. We’ll figure it out together.'),
-    ('Finding the Start Button session', 'Finding the Start Button', 'Book the 90-minute first session ($99).'),
-    ('A project I’d like help with', 'A specific project', 'Tell me what you’re working on.'),
-    ('Organizational consulting inquiry', 'My team or organization', 'Technology rollouts, AI adoption, process and change.'),
-    ('Personal AI support', 'Personal AI support', 'Learn AI at your pace, with your own examples.'),
-    ('A referral', 'Someone else needs this', 'Introduce us. I’ll take it from there.'),
-]
-reasons_html = ''.join(f'\n      <li><a href="{mail(s)}"><strong>{t}</strong>{d}</a></li>' for s, t, d in reasons)
-contact = page_hero('header-contact.webp', 'Free consultation', 'Your first conversation <em>is free.</em>',
-                    'Tell me what’s going on, and we’ll figure out together whether I can help.',
-                    extra=f'''
-      <div class="actions"><a href="{mail('Free consultation')}" class="btn warm">Schedule now ↗</a></div>
-      <p class="fine">Online, or in person around the Triangle (travel fee applies). Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>''',
-                    figure='<figure><img src="assets/photos/contact-conversation.webp" alt="Two women talking at a small table by a sunny window" width="1200" height="900" fetchpriority="high" /></figure>') + f'''
-<main id="main">
-<section class="band" id="reasons">
-  <div class="wrap narrow">
-    <h2>Already know what you’re after?</h2>
-    <p class="muted">Pick a starting point. Each one opens an email with the subject filled in.</p>
-    <ul class="reasons">{reasons_html}
-    </ul>
-    <p class="muted" style="margin-top:2rem">Have questions first? Start with the <a href="about.html#faq">FAQ</a>.</p>
-  </div>
-</section>
-</main>
-'''
-write('contact.html', 'Free Consultation · Embodied Work Solutions',
-      'Tell me what’s going on. You don’t need to know which service you need. Schedule a free consultation, online or in person around the Triangle, NC.', contact)
-
 # old URLs keep working
 redirect = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Embodied Work Solutions</title><meta http-equiv="refresh" content="0; url=index.html#help"><link rel="canonical" href="https://embodiedworksolutions.com/"></head><body><p>This page has moved. <a href="index.html#help">Continue to the home page</a>.</p></body></html>\n'
 for p in ('help.html', 'offerings.html'):
     open(OUT + p, 'w', encoding='utf-8').write(redirect)
+open(OUT + 'contact.html', 'w', encoding='utf-8').write(redirect.replace('index.html#help', 'index.html#contact'))
