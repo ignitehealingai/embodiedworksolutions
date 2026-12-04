@@ -73,7 +73,7 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 .mobile-menu ul { list-style: none; margin: 0; padding: .5rem 1.5rem 1.25rem; }
 .mobile-menu a { display: block; padding: .75rem 0; color: var(--forest); text-decoration: none; font-size: 1.05rem; border-bottom: 1px solid var(--rule); }
 @media (max-width: 800px) {
-  .nav-links li:not(:last-child) { display: none; }
+  .nav-links { display: none; }
   .menu-toggle { display: block; margin-left: .75rem; }
   .nav-links { margin-left: auto; }
 }
@@ -337,3 +337,7 @@ h3, .types .q, .faq summary { font-size: 1.25rem; }
 .start-split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
 .start-split h2 { margin-bottom: .5rem; }
 @media (max-width: 860px) { .start-split { grid-template-columns: 1fr; gap: 2rem; } }
+@media (max-width: 860px) {
+  .lens-arrow { flex-direction: row-reverse; gap: 1rem; }
+  .lens-arrow svg { margin-top: 0; width: 64px; height: 46px; }
+}
