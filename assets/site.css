@@ -353,3 +353,5 @@ h3, .types .q, .faq summary { font-size: 1.25rem; }
 #rcsd .principles-lead { margin: 3rem 0 0; text-align: center; }
 #rcsd .principles-lead + .principles { margin-top: 1.5rem; }
 #rcsd .principles-lead { font-size: clamp(1.6rem, 2.6vw, 2rem); }
+.half .why { margin-top: 1.75rem; padding: 1.1rem 1.25rem; border-left: 4px solid var(--terracotta); background: rgba(255,255,255,.7); border-radius: 0 10px 10px 0; font-size: 1.0625rem; }
+.half .why .why-label { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--terracotta); margin-bottom: .35rem; }

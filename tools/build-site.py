@@ -184,7 +184,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
         <figcaption><strong>At the overlook</strong>You see the shape of the land, and where the paths actually lead.</figcaption>
       </figure>
     </div>
-    <p class="body">You’ve probably helped a friend sort out in thirty minutes what they’d been stuck on for days, then struggled with the same kind of thing yourself. That’s perspective. I bring a wide angle: I spot how the pieces connect, what’s really in the way, and what needs to happen first.</p>
+    <p class="body">A friend can help you think it through, but they come with history, opinions, and their own stake in what you decide. I bring a fresh perspective with no strings attached. I spot how the pieces connect, what’s really in the way, and what needs to happen first.</p>
     <p class="serif-line">I don’t just help you figure it out. I help you do it.</p>
   </div>
 </section>
@@ -202,10 +202,10 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
           <ul class="types">
             <li><span class="who">The overwhelmed entrepreneur</span><span class="q">What could you accomplish if you didn’t have to do it all yourself?</span>We turn the idea into a plan and work through it together.</li>
             <li><span class="who">The person with scattered systems</span><span class="q">Are your tools working together, or are you holding everything together?</span>We connect, organize, simplify, and automate.</li>
-            <li><span class="who">The AI-curious</span><span class="q">Let’s take the mystery out of AI.</span>Hands-on, at your pace, with examples from your own life.</li>
-            <li><span class="who">Bringing your vision to life</span><span class="q">What kinds of projects do you help with?</span>Big or small, work or personal. A business plan, a client onboarding process, a searchable library of everything you’ve collected, a care plan for an aging parent, a meal plan that fits your week. Not sure it counts? Ask.</li>
+            <li><span class="who">The AI-curious</span><span class="q">Curious about AI, but not sure where to start?</span>We learn by doing, at your pace, with examples from your own life.</li>
+            <li><span class="who">Bringing your vision to life</span><span class="q">What kinds of projects do you help with?</span>Big or small, work or personal. A business plan, a client onboarding process, organizing, sorting, and tagging your digital files, a book project, a care plan for an aging parent, a meal plan that fits your week. Not sure it counts? Ask.</li>
           </ul>
-          <p class="cred">Why I start with the system, not with blame: when things keep falling through the cracks, it’s usually the setup, not you. I wrote about that in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-19-when-the-system" target="_blank" rel="noopener">When the System Silences the Signal</a>.</p>
+          <p class="why"><span class="why-label">From my writing</span>Why I start with the system, not with blame: when things keep falling through the cracks, it’s usually the setup, not you. I wrote about that in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-19-when-the-system" target="_blank" rel="noopener">When the System Silences the Signal</a>.</p>
           <div class="foot"><a href="index.html#contact" class="btn warm">Get your time back ↗</a></div>
         </div>
       </article>
@@ -220,7 +220,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
             <li><span class="who">The project that keeps stalling</span><span class="q">What’s really slowing it down?</span>We find the resistance and tackle it head-on, so your project moves forward.</li>
             <li><span class="who">The team running on empty</span><span class="q">Do your meetings leave people clearer, or more drained?</span>Training built on <a href="about.html#rcsd">Regulation-Centered System Design™</a>: meeting rhythms, feedback norms, and short resets that help people think clearly together.</li>
           </ul>
-          <p class="cred">Why the body is part of how I lead change: hesitation is information, and the rooms we build either support people or strain them. I wrote about learning this through improv in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-18-practicing-leadership" target="_blank" rel="noopener">Practicing Leadership in a Zoo</a>.</p>
+          <p class="why"><span class="why-label">From my writing</span>Why the body is part of how I lead change: hesitation is information, and the rooms we build either support people or strain them. I wrote about learning this through improv in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-18-practicing-leadership" target="_blank" rel="noopener">Practicing Leadership in a Zoo</a>.</p>
           <div class="foot"><a href="{mail('Organizational consulting inquiry')}" class="btn">Bring everyone along ↗</a></div>
         </div>
       </article>
@@ -365,23 +365,23 @@ write('how-it-works.html', extra_head='<meta name="robots" content="noindex" />\
 # USING AI: why a person, real examples, commitments, questions
 # =====================================================================
 stories = [
-    ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with ChatGPT, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; it helps me see them. More in <a href="https://cracksandseeds.substack.com/p/ai-as-structured-reflection" target="_blank" rel="noopener">AI as Structured Reflection</a>.', 'Getting past the blank page on a plan, a project, or a big decision.'),
+    ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with ChatGPT, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; AI helps me see them more clearly. More in <a href="https://cracksandseeds.substack.com/p/ai-as-structured-reflection" target="_blank" rel="noopener">AI as Structured Reflection</a>.', 'Getting past the blank page on a plan, a project, or a big decision.'),
     ('Building my own apps', 'I use Claude to build apps around how we actually live. Two recent examples: a habit tracker designed around how my brain and body work, and a math practice app made for how one of my kids learns. I wrote about building it in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-24-inside-the-lab" target="_blank" rel="noopener">Inside the Lab: How I Write With AI</a>.', 'A tool shaped around your needs, instead of a generic app.'),
-    ('Learning something new', 'When I started learning to play electric bass, and then drums, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
-    ('Prioritizing my work day', 'At work, I use Copilot to plan my day. It pulls together my meetings and the action steps that came out of them, and helps me decide what matters most today.', 'Starting the day knowing what matters, instead of digging through notes and email.'),
+    ('Learning something new', 'When I started learning to play new instruments, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
+    ('Prioritizing my work day', 'At work, with my careful oversight and guidance, Copilot pulls together my relevant chats, emails, calendar events, meeting notes, and project context. It helps me quickly prioritize my next steps, first thing in the morning and throughout the day.', 'Starting the day knowing what matters, instead of digging through notes and email.'),
 ]
 stories_html = ''.join(f'\n      <article class="story"><h3>{t}</h3><p>{p}</p><p class="for"><strong>For you:</strong> {f}</p></article>' for t, p, f in stories)
 aifaq = [
     ('Do I have to use AI?', 'No. You’re always the one deciding, including where AI doesn’t belong.'),
     ('What happens to what I type into AI?', 'With most commercial tools, what you type may be kept or used to train future models, so I won’t promise “safe.” I’ll show you how to check what a tool keeps, help you decide what to share and what should stay yours, and point you to tools that run on your own computer when the work is tender or unfinished.'),
     ('Can I trust what it tells me?', 'Not blindly. AI can be wrong and sound completely sure. You’ll practice checking it, so the judgment stays with you. I wrote about questioning what it gave me in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-26-why-i-used-ai" target="_blank" rel="noopener">Why I Used AI to Help Me With My Homework</a>.'),
-    ('What about bias?', 'Bias in AI isn’t a glitch. It reflects whose stories got recorded and whose didn’t. We practice noticing where a tool flattens or misses people, and pushing back when it does.'),
-    ('What about the climate cost, and jobs?', 'Both are real, and I won’t smooth them over. Using AI with care means deciding where it’s worth the cost. It also means leaning into what only people can do: read a room, catch what the model missed, and make the judgment calls.'),
-    ('I’m skeptical of AI. Is this for me?', 'Yes. Especially you. The people who feel what’s wrong before they can name it are exactly who should be in the room. I wrote more in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-23-before-you-decide" target="_blank" rel="noopener">Before You Decide You’re Against AI</a>.'),
+    ('What about bias?', 'Bias in AI isn’t a glitch. It reflects whose stories got recorded and whose didn’t. We practice noticing where a tool flattens or misses people, and pushing back when it does. I go deeper on this in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-23-before-you-decide" target="_blank" rel="noopener">Before You Decide You’re Against AI</a>.'),
+    ('What about the climate cost, and jobs?', 'Both are real. Data centers use a lot of energy, and some jobs are already changing or disappearing, often for the people with the least say. I won’t smooth that over. I also don’t think stepping away is the answer. When more of us understand how AI works and where it fails, more of us can push for the choices that make it less harmful: better guardrails, fairer use, and people in the room when it’s built. Using it with care means deciding where it’s worth the cost. I write about both in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-23-before-you-decide" target="_blank" rel="noopener">Before You Decide You’re Against AI</a>.'),
+    ('I’m skeptical of AI. Is this for me?', 'Yes. Especially you. The people who feel what’s wrong before they can name it are exactly who should be in the room. I wrote <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-23-before-you-decide" target="_blank" rel="noopener">Before You Decide You’re Against AI</a> with you in mind.'),
 ]
 aifaq_html = ''.join(f'\n    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in aifaq)
 ai = page_hero('ai.webp', 'Staying human with AI', 'Let’s take the mystery out of AI.',
-               'Hands-on, shame-free help to learn what AI can actually do for you, and adoption support for teams. Judgment, consent, and care stay human.',
+               'I help you learn what AI can really do for you, step by step and with no judgment. I also help teams start using it well. You stay in charge of the choices that matter.',
                extra='\n      <div class="actions"><a href="index.html#contact" class="btn warm">Bring me your AI questions ↗</a></div>',
                figure='<figure><img src="assets/photos/home-ageing-better.webp" style="object-position:center 25%" alt="A woman with white hair and glasses smiles while talking on the phone at an outdoor table, her laptop open in front of her" width="960" height="1200" fetchpriority="high" /></figure>') + f'''
 <main id="main">
@@ -426,8 +426,8 @@ ai = page_hero('ai.webp', 'Staying human with AI', 'Let’s take the mystery out
         </ul>
       </div>
       <div>
-        <p>I teach AI the way I approach any system: who does it serve, what does it ask of you, and what are you giving up to use it? Sometimes I’ll use AI to help build your solution. Sometimes I’ll recommend something simpler. The goal is to solve the problem, not to use AI for its own sake.</p>
-        <p class="serif-line">You can ask AI for answers. I can help you figure out which questions matter.</p>
+        <p>I teach AI the way I approach any system: who does it serve, what does it ask of you, and what are you giving up to use it? Sometimes we’ll use AI to help build your solution. Sometimes I’ll recommend something simpler. The goal is to solve the problem, not to use AI for its own sake.</p>
+        <p class="serif-line">AI can give you answers. I help you sort through the details and sharpen what you ask, so you get what you’re really after.</p>
         <p style="margin-top:1.25rem">Leading AI adoption across a team? <a class="more" href="index.html#organizations">How I help organizations →</a></p>
       </div>
     </div>
@@ -509,7 +509,7 @@ write('ai.html', 'Staying Human with AI · Personalized AI Training &amp; Respon
 # ABOUT: the thread, how I work (RCSD), credentials
 # =====================================================================
 about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
-                  'I’m an intuitive project manager. I help you think it through, and then I help you get it done.',
+                  'I’m an embodied project manager. I help you get from idea to done, while staying grounded along the way.',
                   figure='<figure class="round"><img src="assets/photos/sk-headshot.webp" alt="SK smiling warmly, with swept-up copper hair and navy glasses, in a navy blazer and light blue shirt" width="720" height="720" fetchpriority="high" /></figure>') + f'''
 <main id="main">
 
@@ -519,12 +519,12 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
       <p class="eyebrow">The common thread</p>
       <h2>I see how things connect.</h2>
       <p>Whether I’m leading a technology rollout, sitting with someone in a hard moment, teaching a friend a new tool, or building an app for one of my kids, the work comes down to the same things: noticing what’s really happening, finding what’s in the way, and taking the next step together.</p>
-      <p>For more than twenty years I’ve done that work in a lot of different rooms: as a project manager, business analyst, and change leader in technology; through clinical social work training, public health, and DEI work; and through years of practicing and teaching embodiment. For a long time those felt like separate parts of my life. Now I see the thread that runs through all of them.</p>
+      <p>For more than twenty years I’ve done that work in a lot of different rooms: as a project manager, business analyst, and change leader in technology; through clinical social work training, public health, and DEI work; and through years of practicing and teaching embodiment. For a long time those felt like separate parts of my life. Now I see the thread that runs through all of them: pattern recognition. I notice how people, tools, and systems affect each other, and where a small change will make the biggest difference.</p>
       <p>I’m also a lifelong learner. This past year I taught myself bass and drums well enough to play on stage, and it reminded me what being a beginner really takes: daily practice, visual reminders, small wins, and getting body and mind to work together. That’s how I teach, too.</p>
       <p>What I love most is helping people bring their visions to life, find more ease in how they work, and see possibilities they couldn’t see before.</p>
       <h3 class="serif-line">What sets me apart</h3>
       <ul class="heartlist">
-        <li>I see the big picture without losing the details</li><li>I see connections where they might not be obvious</li>
+        <li>I see connections where they might not be obvious</li>
         <li>I translate between technology and the people using it</li><li>I learn unfamiliar tools and systems fast</li>
         <li>I help you hold a lot at once, without making you feel behind</li><li>I build the solution with you, not just recommend it</li><li>I explore resistance with curiosity</li>
       </ul>
@@ -549,7 +549,7 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
     <ul class="principles">
       <li><strong>Body before system.</strong> Energy and focus rise and fall. We plan for that instead of fighting it.</li>
       <li><strong>Friction is information.</strong> When a system keeps breaking down, it tells us what to change, not what’s wrong with you.</li>
-      <li><strong>We steady each other.</strong> Connection is part of the system: check-ins, walking meetings, shared rhythms.</li>
+      <li><strong>We steady each other.</strong> Working side by side and checking in makes hard things easier. We settle faster in good company.</li>
       <li><strong>Data for care, not control.</strong> Trackers and dashboards are mirrors, not report cards.</li>
       <li><strong>Joy counts.</strong> Small rewards that feel good keep a system going longer than willpower does.</li>
     </ul>
@@ -567,8 +567,8 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
         <li><strong>3+ years of daily AI use at work</strong> · Copilot, ChatGPT, Claude, Gemini</li>
         <li><strong>Responsible Generative AI</strong> · University of Michigan</li>
         <li><strong>Generative AI for Project Managers</strong> · IBM</li>
-        <li><strong>Change Leadership &amp; Org Development</strong> · Georgetown executive certificate</li>
-        <li><strong>Diversity, Equity &amp; Inclusion</strong> · Georgetown executive certificate · CDE®</li>
+        <li><strong>Change Leadership &amp; Organizational Development</strong> · Executive Certificate · Georgetown</li>
+        <li><strong>Diversity, Equity &amp; Inclusion</strong> · Executive Certificate · Georgetown · CDE®</li>
         <li><strong>Certified ScrumMaster</strong> (CSM®)</li>
         <li><strong>MSW, BS Business, BA Psychology</strong> · UNC-Chapel Hill</li>
         <li><strong>Founder</strong> · Embodied Work Solutions, LLC</li>
