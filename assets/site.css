@@ -341,3 +341,7 @@ h3, .types .q, .faq summary { font-size: 1.25rem; }
   .lens-arrow { flex-direction: row-reverse; gap: 1rem; }
   .lens-arrow svg { margin-top: 0; width: 64px; height: 46px; }
 }
+.principles { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; }
+.principles li { font-size: 1.0625rem; padding: .7rem 0; border-top: 1px solid var(--line, #dde3dc); }
+.principles li:last-child { border-bottom: 1px solid var(--line, #dde3dc); }
+.principles strong { color: var(--forest); }

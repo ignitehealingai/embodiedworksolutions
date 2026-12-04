@@ -219,6 +219,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
             <li><span class="who">The leader bringing in AI</span><span class="q">Is your team using the new tools, or working around them?</span>AI readiness, training, and rollout plans people actually follow.</li>
             <li><span class="who">The team in the middle of a change</span><span class="q">Does everyone know what’s changing, and what it means for them?</span>We help people make a real, personal connection to what’s in it for them.</li>
             <li><span class="who">The project that keeps stalling</span><span class="q">What’s really slowing it down?</span>We find the resistance and tackle it head-on, so your project moves forward.</li>
+            <li><span class="who">The team running on empty</span><span class="q">Do your meetings leave people clearer, or more drained?</span>Training built on <a href="about.html#rcsd">Regulation-Centered System Design™</a>: meeting rhythms, feedback norms, and short resets that help people think clearly together.</li>
           </ul>
           <p class="cred">Twenty years on the forefront of emerging technology, as a project manager, business analyst, and change leader, building the buy-in that moves change forward. Engagements are scoped and quoted per project.</p>
           <p class="cred">Why the body is part of how I lead change: hesitation is information, and the rooms we build either support people or strain them. I wrote about learning this through improv in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-18-practicing-leadership" target="_blank" rel="noopener">Practicing Leadership in a Zoo</a>.</p>
@@ -539,6 +540,14 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
       <h2>Regulation-Centered System Design™</h2>
       <p>The idea at the center of my work is simple: systems work when they align with our nervous systems. Every plan, tool, or system we build gets the same test: does it help you stay steady, connected to yourself, and in charge of how you use it?</p>
       <p>So we start with you, not your calendar. I’m trained in clinical social work and I’ve done years of embodiment work. So I pay attention to how you’re feeling and where you’re getting stuck, and I may ask about your well-being and the support around you. When a step feels hard, we get curious about it. Maybe it becomes smaller. Maybe we take it together. Maybe someone else is the right person for it.</p>
+      <ul class="principles">
+        <li><strong>Body before system.</strong> Energy and focus rise and fall. We plan for that instead of fighting it.</li>
+        <li><strong>Friction is information.</strong> When a system keeps breaking down, it tells us what to change, not what’s wrong with you.</li>
+        <li><strong>We steady each other.</strong> Connection is part of the system: check-ins, walking meetings, shared rhythms.</li>
+        <li><strong>Data for care, not control.</strong> Trackers and dashboards are mirrors, not report cards.</li>
+        <li><strong>Joy counts.</strong> Small rewards that feel good keep a system going longer than willpower does.</li>
+      </ul>
+      <p>I use it with individuals and families, with teams and organizations, and in how I think about designing technology and AI.</p>
       <p class="serif-line">People first. Tools second.</p>
       <p class="muted" style="margin-top:1rem">Where the framework came from: <a href="https://cracksandseeds.substack.com/p/the-cracks-we-dont-see" target="_blank" rel="noopener">The Cracks We Don’t See</a> on Cracks &amp; Seeds.</p>
     </div>
