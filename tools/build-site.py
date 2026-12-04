@@ -213,14 +213,10 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
         <div class="body">
           <h3 class="title">For Organizations</h3>
           <p class="subhead">Technology only creates value when people can actually use it.</p>
-          <p>You’re bringing in AI, new software, or new processes, and the technology is only half of it.</p>
-          <ul class="checklist">
-            <li>AI readiness and adoption</li>
-            <li>Organizational change management</li>
-            <li>Figuring out what you actually need</li>
-            <li>Getting the right people involved</li>
-            <li>Training and rollout plans</li>
-            <li>Process improvement</li>
+          <ul class="types">
+            <li><span class="who">The leader bringing in AI</span><span class="q">Is your team using the new tools, or working around them?</span>AI readiness, training, and rollout plans people actually follow.</li>
+            <li><span class="who">The team in the middle of a change</span><span class="q">Does everyone know what’s changing, and what it means for them?</span>Change management that brings people along, not just announcements.</li>
+            <li><span class="who">The project that keeps stalling</span><span class="q">Do you know what you actually need before you build or buy?</span>We figure out what you need, get the right people involved, and smooth out the process.</li>
           </ul>
           <p class="cred">Twenty years working between technical teams and the people who use what they build, as a project manager, business analyst, and change leader. Engagements are scoped and quoted per project.</p>
           <p class="cred">Why the body belongs in leadership, too: <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-18-practicing-leadership" target="_blank" rel="noopener">Practicing Leadership in a Zoo</a>.</p>
