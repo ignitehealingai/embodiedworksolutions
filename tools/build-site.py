@@ -232,14 +232,18 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
 <section class="band start" id="start">
   <div class="wrap start-split">
     <div>
-      <p class="eyebrow">Two ways to start</p>
+      <p class="eyebrow">How we start</p>
       <h2>Where are you right now?</h2>
-      <p class="lede">Just curious? Your first conversation is free. <a class="more" href="#contact">Start there ↓</a></p>
+      <ol class="start-steps">
+        <li><strong>Just curious?</strong> Your first conversation is free. <a class="more" href="#contact">Start there ↓</a></li>
+        <li><strong>Ready to dig in?</strong> Finding the Start Button is where our work begins.</li>
+        <li><strong>Then it’s your call.</strong> Take your next step on your own, or I’ll prepare a proposal for what working together could look like.</li>
+      </ol>
     </div>
     <article class="path ready">
       <p class="tag">Finding the Start Button · $99</p>
       <h3>Ready to start the work?</h3>
-      <p>In 90 minutes we untangle what’s going on and find a practical place to begin, and often we start building right there. Online or in person.</p>
+      <p>In 90 minutes we get clear on your goals, what’s in the way, and where to begin. You walk away with a clear next step, whether you take it on your own or we work on it together. Online or in person.</p>
       <a href="{mail('Finding the Start Button session')}" class="btn warm">Find your start button ↗</a>
     </article>
   </div>
@@ -296,7 +300,7 @@ verbs = [
 ]
 verbs_html = ''.join(f'\n      <div class="verb"><span class="v">{v}</span><div><h3>{h}</h3><p>{p}</p></div></div>' for v, h, p in verbs)
 faq = [
-    ('What happens after our first conversation?', 'If it feels like a fit, I prepare a proposal to make sure we’re aligned on your goals, our plan, and any assumptions. Projects are scoped and agreed on before we start, so there are no surprises.'),
+    ('What happens after our first conversation?', 'If it feels like a fit, we start with Finding the Start Button. In 90 minutes we get clear on your goals and your next step. From there, you can take it on your own, or I’ll prepare a proposal to make sure we’re aligned on your goals, our plan, and any assumptions. Projects are scoped and agreed on before we start, so there are no surprises.'),
     ('I’ve started and stopped this before. Is that a problem?', 'Not at all. Most people come to me after a few false starts. We look at what got in the way and build a plan that fits your life this time. And if life gets in the way partway through, we adjust or pause. Pausing isn’t failing.'),
     ('Will you do the work for me, or teach me to do it?', 'Either, or both. Sometimes I build it, sometimes we build it together, and sometimes I guide you through it. Either way, you leave understanding it and able to keep it going.'),
     ('Does this work for neurodivergent folks?', 'A lot of what we do is the hard part of starting: getting going, breaking big goals into steps, keeping track of the pieces, and holding priorities when life gets full. That’s why this approach often clicks for neurodivergent folks.'),
