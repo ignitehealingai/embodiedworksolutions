@@ -217,8 +217,8 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
           <ul class="checklist">
             <li>AI readiness and adoption</li>
             <li>Organizational change management</li>
-            <li>Requirements and business analysis</li>
-            <li>Stakeholder engagement</li>
+            <li>Figuring out what you actually need</li>
+            <li>Getting the right people involved</li>
             <li>Training and rollout plans</li>
             <li>Process improvement</li>
           </ul>
@@ -233,23 +233,18 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
 </section>
 
 <section class="band start" id="start">
-  <div class="wrap">
-    <p class="eyebrow" style="text-align:center">Two ways to start</p>
-    <h2 style="text-align:center">Where are you right now?</h2>
-    <div class="paths">
-      <article class="path">
-        <p class="tag">Free consultation</p>
-        <h3>Curious if we’re a good fit?</h3>
-        <p>Tell me what’s going on, and we’ll see whether I can help. No cost, no commitment.</p>
-        <a href="index.html#contact" class="btn">See if we’re a fit ↗</a>
-      </article>
-      <article class="path ready">
-        <p class="tag">Finding the Start Button · $99</p>
-        <h3>Ready to start the work?</h3>
-        <p>In 90 minutes we untangle what’s going on and find a practical place to begin, and often we start building right there. Online or in person.</p>
-        <a href="{mail('Finding the Start Button session')}" class="btn warm">Find your start button ↗</a>
-      </article>
+  <div class="wrap start-split">
+    <div>
+      <p class="eyebrow">Two ways to start</p>
+      <h2>Where are you right now?</h2>
+      <p class="lede">Just curious? Your first conversation is free. <a class="more" href="#contact">Start there ↓</a></p>
     </div>
+    <article class="path ready">
+      <p class="tag">Finding the Start Button · $99</p>
+      <h3>Ready to start the work?</h3>
+      <p>In 90 minutes we untangle what’s going on and find a practical place to begin, and often we start building right there. Online or in person.</p>
+      <a href="{mail('Finding the Start Button session')}" class="btn warm">Find your start button ↗</a>
+    </article>
   </div>
 </section>
 
@@ -306,7 +301,7 @@ verbs_html = ''.join(f'\n      <div class="verb"><span class="v">{v}</span><div>
 faq = [
     ('I’ve started and stopped this before. Is that a problem?', 'Not at all. Most people come to me after a few false starts. We look at what got in the way and build a plan that fits your life this time. And if life gets in the way partway through, we adjust or pause. Pausing isn’t failing.'),
     ('Will you do the work for me, or teach me to do it?', 'Either, or both. Sometimes I build it, sometimes we build it together, and sometimes I guide you through it. Either way, you leave understanding it and able to keep it going.'),
-    ('Does this work for neurodivergent folks?', 'A lot of what we do supports executive functioning: getting started, breaking big goals into steps, keeping track of the pieces, and holding priorities when life gets full. That’s why this approach often clicks for neurodivergent folks.'),
+    ('Does this work for neurodivergent folks?', 'A lot of what we do is the hard part of starting: getting going, breaking big goals into steps, keeping track of the pieces, and holding priorities when life gets full. That’s why this approach often clicks for neurodivergent folks.'),
     ('Will you understand my field?', 'You’re the expert in your subject, and I learn what I need as we go. When your project calls for a specialist, I’ll help you find one.'),
 ]
 faq_html = ''.join(f'\n    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
@@ -373,10 +368,10 @@ write('how-it-works.html', extra_head='<meta name="robots" content="noindex" />\
 # USING AI: why a person, real examples, commitments, questions
 # =====================================================================
 stories = [
-    ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with AI, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; it helps me see them. More in <a href="https://cracksandseeds.substack.com/p/ai-as-structured-reflection" target="_blank" rel="noopener">AI as Structured Reflection</a>.', 'Getting past the blank page on a plan, a project, or a big decision.'),
-    ('My own habit-tracking app', 'I built an app to track habits I’m changing, designed around how my brain and body actually work.', 'Tracking what you want to build, in a way you’ll keep using.'),
-    ('Learning new instruments', 'When I started learning new instruments, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
-    ('Tools for my kids’ schoolwork', 'I built a math practice app made for how one of my kids actually learns. I wrote about building it in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-24-inside-the-lab" target="_blank" rel="noopener">Inside the Lab: How I Write With AI</a>.', 'A tool shaped around one person’s needs, instead of a generic app.'),
+    ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with ChatGPT, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; it helps me see them. More in <a href="https://cracksandseeds.substack.com/p/ai-as-structured-reflection" target="_blank" rel="noopener">AI as Structured Reflection</a>.', 'Getting past the blank page on a plan, a project, or a big decision.'),
+    ('Building my own apps', 'I use Claude, connected to Git, to build apps around how we actually live: a habit tracker designed around how my brain and body work, and a math practice app made for how one of my kids learns. I wrote about building it in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-24-inside-the-lab" target="_blank" rel="noopener">Inside the Lab: How I Write With AI</a>.', 'A tool shaped around your needs, instead of a generic app.'),
+    ('Learning something new', 'When I started learning new instruments, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
+    ('Summarizing my work week', 'At work, I use Copilot to pull together my week: all of my meetings, the action steps that came out of them, and my priorities for the day.', 'Starting the day knowing what matters, instead of digging through notes and email.'),
 ]
 stories_html = ''.join(f'\n      <article class="story"><h3>{t}</h3><p>{p}</p><p class="for"><strong>For you:</strong> {f}</p></article>' for t, p, f in stories)
 aifaq = [
@@ -384,7 +379,7 @@ aifaq = [
     ('What happens to what I type into AI?', 'With most commercial tools, what you type may be kept or used to train future models, so I won’t promise “safe.” I’ll show you how to check what a tool keeps, help you decide what to share and what should stay yours, and point you to tools that run on your own computer when the work is tender or unfinished.'),
     ('Can I trust what it tells me?', 'Not blindly. AI can be wrong and sound completely sure. You’ll practice checking it, so the judgment stays with you. I wrote about questioning what it gave me in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-26-why-i-used-ai" target="_blank" rel="noopener">Why I Used AI to Help Me With My Homework</a>.'),
     ('What about bias?', 'Bias in AI isn’t a glitch. It reflects whose stories got recorded and whose didn’t. We practice noticing where a tool flattens or misses people, and pushing back when it does.'),
-    ('What about the climate cost, and jobs?', 'Both are real, and I won’t smooth them over. Using AI with care includes deciding where it’s worth the cost, and leaning into what only people can do: read a room, catch what the model missed, and make judgment calls that depend on the whole human context.'),
+    ('What about the climate cost, and jobs?', 'Both are real, and I won’t smooth them over. Using AI with care means deciding where it’s worth the cost. It also means leaning into what only people can do: read a room, catch what the model missed, and make the judgment calls.'),
     ('I’m skeptical of AI. Is this for me?', 'Yes. Especially you. The people who feel what’s wrong before they can name it are exactly who should be in the room. I wrote more in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-23-before-you-decide" target="_blank" rel="noopener">Before You Decide You’re Against AI</a>.'),
 ]
 aifaq_html = ''.join(f'\n    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in aifaq)
@@ -400,7 +395,7 @@ ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
       <p class="eyebrow">Why learn it</p>
       <h2>AI is becoming the new Google.</h2>
       <p class="lede">When Google was new, people had real fears about it, and some of them were right. Now “Did you google it?” is the first thing we ask when someone doesn’t know how to do something.</p>
-      <p class="muted">AI is moving the same way. It has real problems. It also has real benefits. You don’t have to love it to learn how it works, and learning how it works is how you get a say in it.</p>
+      <p class="muted">AI is moving the same way. It has real problems. It also has real benefits. You don’t have to love it to learn how it works. Knowing how it works helps you keep up as the world changes, and lets you join the conversation about AI from your own lived experience, not just the headlines.</p>
     </div>
     <div>
       <h3>What it’s actually good for, used well</h3>
@@ -546,7 +541,7 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
       <p class="eyebrow">How I work</p>
       <h2>Regulation-Centered System Design™</h2>
       <p>The idea at the center of my work is simple: systems work when they align with our nervous systems. Every plan, tool, or system we build gets the same test: does it help you stay steady, connected to yourself, and in charge of how you use it?</p>
-      <p>So we start with you, not your calendar. Drawing on clinical social work training and years of embodiment work, I pay attention to how you’re feeling and where you’re getting stuck, and I may ask about your well-being and the support around you. When a step feels hard, we get curious about it. Maybe it becomes smaller. Maybe we take it together. Maybe someone else is the right person for it.</p>
+      <p>So we start with you, not your calendar. I’m trained in clinical social work and I’ve done years of embodiment work. So I pay attention to how you’re feeling and where you’re getting stuck, and I may ask about your well-being and the support around you. When a step feels hard, we get curious about it. Maybe it becomes smaller. Maybe we take it together. Maybe someone else is the right person for it.</p>
       <p class="serif-line">People first. Tools second.</p>
       <p class="muted" style="margin-top:1rem">Where the framework came from: <a href="https://cracksandseeds.substack.com/p/the-cracks-we-dont-see" target="_blank" rel="noopener">The Cracks We Don’t See</a> on Cracks &amp; Seeds.</p>
     </div>
