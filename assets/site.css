@@ -350,3 +350,6 @@ h3, .types .q, .faq summary { font-size: 1.25rem; }
 #rcsd .principles strong { display: block; font-size: 1.1rem; margin-bottom: .35rem; }
 @media (max-width: 1000px) { #rcsd .principles { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { #rcsd .principles { grid-template-columns: 1fr; } }
+#rcsd .principles-lead { margin: 3rem 0 0; text-align: center; }
+#rcsd .principles-lead + .principles { margin-top: 1.5rem; }
+#rcsd .principles-lead { font-size: clamp(1.6rem, 2.6vw, 2rem); }
