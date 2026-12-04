@@ -43,7 +43,7 @@ def head(title, desc, path):
 <a class="skip" href="#main">Skip to content</a>
 '''
 
-NAV_ITEMS = [('index.html', 'Home'), ('ai.html', 'Using AI'), ('about.html', 'About'), ('index.html#contact', 'Free consultation')]
+NAV_ITEMS = [('index.html', 'Home'), ('ai.html', 'Staying human with AI'), ('about.html', 'About'), ('index.html#contact', 'Free consultation')]
 
 def nav(cur):
     c = lambda f: ' aria-current="page"' if f == cur else ''
@@ -69,9 +69,9 @@ FOOT = f'''<footer>
     <p class="wordmark">Embodied Work Solutions</p>
     <p class="tagline">An outside perspective. A practical plan. A partner in getting it done.</p>
     <div class="foot-row">
-      <span><a href="mailto:{EMAIL}">{EMAIL}</a><br>Online, and in person around Chapel Hill &amp; the Triangle, NC</span>
+      <span><a href="mailto:{EMAIL}">{EMAIL}</a></span>
       <div class="foot-links">
-        <a href="ai.html">Using AI</a><a href="about.html">About</a><a href="index.html#contact">Free consultation</a>
+        <a href="ai.html">Staying human with AI</a><a href="about.html">About</a><a href="index.html#contact">Free consultation</a>
         <a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Writing: Cracks &amp; Seeds</a>
       </div>
       <span>© 2026 Embodied Work Solutions, LLC</span>
@@ -255,7 +255,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
       <h2>Your first conversation <em>is free.</em></h2>
       <p class="lede">Tell me what’s going on, and we’ll figure out together whether I can help.</p>
       <div class="actions"><a href="{mail('Free consultation')}" class="btn warm">Schedule now ↗</a></div>
-      <p class="fine">Online, or in person around the Triangle (travel fee applies). Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <p class="fine">Online, or in person around the Triangle. Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
       <p class="refer">Know someone who could use this? <a href="{mail('A referral')}">Send them my way.</a></p>
     </div>
     <figure><img src="assets/photos/contact-conversation.webp" alt="Two women talking at a small table by a sunny window" width="1200" height="900" loading="lazy" /></figure>
@@ -355,7 +355,7 @@ how = page_hero('header-how.webp', 'How it works', 'From stuck to moving.',
       <div class="card"><span class="tag">Build together</span><h3>A defined project</h3><p class="cost">Priced by project, quoted up front</p><p>A piece of work with a clear finish line.</p></div>
       <div class="card"><span class="tag">Ongoing</span><h3>Partnership</h3><p class="cost">Hourly, or a monthly package</p><p>Bigger projects, organizational engagements, team rollouts, or continuing support.</p></div>
     </div>
-    <p class="muted" style="margin-top:1.5rem">The first conversation is free. Nothing starts until you’ve agreed to the cost. In-person sessions around the Triangle have a travel fee. Invoices go through Wave.</p>
+    <p class="muted" style="margin-top:1.5rem">The first conversation is free. Nothing starts until you’ve agreed to the cost. Invoices go through Wave.</p>
   </div>
 </section>
 
@@ -369,9 +369,9 @@ write('how-it-works.html', extra_head='<meta name="robots" content="noindex" />\
 # =====================================================================
 stories = [
     ('Getting unstuck in a brainstorm', 'When I’m stuck, I talk the tangle through with ChatGPT, ask it to reflect back what it hears, and push on ideas I’m not sure about. The ideas stay mine; it helps me see them. More in <a href="https://cracksandseeds.substack.com/p/ai-as-structured-reflection" target="_blank" rel="noopener">AI as Structured Reflection</a>.', 'Getting past the blank page on a plan, a project, or a big decision.'),
-    ('Building my own apps', 'I use Claude, connected to Git, to build apps around how we actually live: a habit tracker designed around how my brain and body work, and a math practice app made for how one of my kids learns. I wrote about building it in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-24-inside-the-lab" target="_blank" rel="noopener">Inside the Lab: How I Write With AI</a>.', 'A tool shaped around your needs, instead of a generic app.'),
-    ('Learning something new', 'When I started learning new instruments, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
-    ('Summarizing my work week', 'At work, I use Copilot to pull together my week: all of my meetings, the action steps that came out of them, and my priorities for the day.', 'Starting the day knowing what matters, instead of digging through notes and email.'),
+    ('Building my own apps', 'I use Claude to build apps around how we actually live. Two recent examples: a habit tracker designed around how my brain and body work, and a math practice app made for how one of my kids learns. I wrote about building it in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-24-inside-the-lab" target="_blank" rel="noopener">Inside the Lab: How I Write With AI</a>.', 'A tool shaped around your needs, instead of a generic app.'),
+    ('Learning something new', 'When I started learning to play electric bass, and then drums, AI became a patient practice partner. It explained what I didn’t understand, as many times as I needed, and helped me plan practice around the time I actually had.', 'Learning anything new with a guide that never runs out of patience.'),
+    ('Prioritizing my work day', 'At work, I use Copilot to plan my day. It pulls together my meetings and the action steps that came out of them, and helps me decide what matters most today.', 'Starting the day knowing what matters, instead of digging through notes and email.'),
 ]
 stories_html = ''.join(f'\n      <article class="story"><h3>{t}</h3><p>{p}</p><p class="for"><strong>For you:</strong> {f}</p></article>' for t, p, f in stories)
 aifaq = [
@@ -383,7 +383,7 @@ aifaq = [
     ('I’m skeptical of AI. Is this for me?', 'Yes. Especially you. The people who feel what’s wrong before they can name it are exactly who should be in the room. I wrote more in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-23-before-you-decide" target="_blank" rel="noopener">Before You Decide You’re Against AI</a>.'),
 ]
 aifaq_html = ''.join(f'\n    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in aifaq)
-ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
+ai = page_hero('ai.webp', 'Staying human with AI', 'Let’s take the mystery out of AI.',
                'Hands-on, shame-free help to learn what AI can actually do for you, and adoption support for teams. Judgment, consent, and care stay human.',
                extra='\n      <div class="actions"><a href="index.html#contact" class="btn warm">Bring me your AI questions ↗</a></div>',
                figure='<figure><img src="assets/photos/home-ageing-better.webp" style="object-position:center 25%" alt="A woman with white hair and glasses smiles while talking on the phone at an outdoor table, her laptop open in front of her" width="960" height="1200" fetchpriority="high" /></figure>') + f'''
@@ -403,7 +403,6 @@ ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
         <li>Turning a messy pile of notes into a plan</li>
         <li>Explaining something confusing in plain language</li>
         <li>Drafting the email you’ve been avoiding</li>
-        <li>Breaking a big project into first steps</li>
         <li>Summarizing long documents or meeting notes</li>
         <li>Comparing options before you decide</li>
         <li>Practicing a hard conversation before you have it</li>
@@ -451,9 +450,9 @@ ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
       <div>
         <h3>More on this from Cracks &amp; Seeds</h3>
         <ul class="res">
-          <li><a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-20-sometimes-its" target="_blank" rel="noopener">Sometimes It’s Just Hummus</a>. AI, overwhelm, and the small pause before I react.</li>
-          <li><a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-22-i-tried-to-switch" target="_blank" rel="noopener">I Tried to Switch from ChatGPT to Claude</a>. Why different AI tools feel different in the body.</li>
           <li><a href="https://cracksandseeds.substack.com/p/the-believable-no" target="_blank" rel="noopener">The Believable No</a>. Consent, repair, and the AI that never refuses us.</li>
+          <li><a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-22-i-tried-to-switch" target="_blank" rel="noopener">I Tried to Switch from ChatGPT to Claude</a>. Why different AI tools feel different in the body.</li>
+          <li><a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-20-sometimes-its" target="_blank" rel="noopener">Sometimes It’s Just Hummus</a>. AI, overwhelm, and the small pause before I react.</li>
         </ul>
       </div>
     </div>
@@ -506,7 +505,7 @@ ai = page_hero('ai.webp', 'Using AI', 'Let’s take the mystery out of AI.',
 </section>
 
 ''' + cta_band('Curious, skeptical, or somewhere in between?', 'Bring me your AI questions')
-write('ai.html', 'Using AI · Personalized AI Training &amp; Responsible AI Adoption · Embodied Work Solutions',
+write('ai.html', 'Staying Human with AI · Personalized AI Training &amp; Responsible AI Adoption · Embodied Work Solutions',
       'Approachable, personalized AI training and AI adoption support, with honest answers about privacy, trust, and when a simpler tool is better.', ai)
 
 # =====================================================================
@@ -574,7 +573,7 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
   <div class="wrap narrow">
     <p class="eyebrow">Questions</p>
     <h2>Questions people ask.</h2>{faq_html}
-    <p class="muted" style="margin-top:1.5rem">Questions about AI, privacy, and trust are on the <a href="ai.html#questions">Using AI</a> page.</p>
+    <p class="muted" style="margin-top:1.5rem">Questions about AI, privacy, and trust are on the <a href="ai.html#questions">Staying human with AI</a> page.</p>
   </div>
 </section>
 
