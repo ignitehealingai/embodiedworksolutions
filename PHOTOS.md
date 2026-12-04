@@ -89,3 +89,5 @@ two settings.
 Tips: shoot landscape and portrait of each scene. Ask people to actually do the
 task (real conversation, real sticky notes) rather than pose. Skip direct eye
 contact with the camera. Natural range of ages, bodies, and backgrounds.
+
+- `thread-trunks.webp` (About, The common thread): SK's own photo. Four trunks from one base.

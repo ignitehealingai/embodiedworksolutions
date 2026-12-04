@@ -362,3 +362,7 @@ h3, .types .q, .faq summary { font-size: 1.25rem; }
 #rcsd .principles { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1000px) { #rcsd .principles { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { #rcsd .principles { grid-template-columns: 1fr; } }
+.thread-split { align-items: center; }
+.thread-split figure.land img { aspect-ratio: 1 / 1; object-position: 55% 60%; }
+@media (max-width: 860px) { .thread-split figure.land img { aspect-ratio: 4 / 3; } }
+.thread-split .heartlist { grid-template-columns: 1fr; }

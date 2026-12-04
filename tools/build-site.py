@@ -519,7 +519,7 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
 <main id="main">
 
 <section class="band" id="thread">
-  <div class="wrap narrow">
+  <div class="wrap split thread-split">
     <div>
       <p class="eyebrow">The common thread</p>
       <h2>I see how things connect.</h2>
@@ -534,6 +534,7 @@ about = page_hero('header-about.webp', 'About', 'Hi, I’m SK.',
         <li>I help you hold a lot at once, without making you feel behind</li><li>I build the solution with you, and we refine it over time</li><li>I explore resistance with curiosity</li>
       </ul>
     </div>
+    <figure class="land"><img src="assets/photos/thread-trunks.webp" alt="Four tree trunks rising from one shared base on a leaf-covered forest floor" loading="lazy" width="1200" height="900" /></figure>
   </div>
 </section>
 
