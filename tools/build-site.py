@@ -471,7 +471,7 @@ ai = page_hero('ai.webp', 'Staying human with AI', 'Let’s take the mystery out
   </div>
 </section>
 
-<div class="nature-break" role="img" aria-label="A creek running through a spring forest, with redbuds blooming along the bank"></div>
+<div class="nature-break" role="img" aria-label="A creek rushing over rocks through a spring forest, with a redbud blooming above the water"></div>
 <section class="band faq" id="questions" style="background:var(--forest-pale)">
   <div class="wrap narrow">
     <p class="eyebrow">The real concerns</p>
