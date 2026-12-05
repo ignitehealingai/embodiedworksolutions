@@ -366,3 +366,6 @@ h3, .types .q, .faq summary { font-size: 1.25rem; }
 .thread-split figure.land img { aspect-ratio: 1 / 1; object-position: 55% 60%; }
 @media (max-width: 860px) { .thread-split figure.land img { aspect-ratio: 4 / 3; } }
 .thread-split .heartlist { grid-template-columns: 1fr; }
+.grounded-photo { margin: 0 0 1.75rem; }
+.grounded-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.nature-break { height: clamp(220px, 32vw, 420px); background: url(photos/creek-redbud.webp) center 55% / cover no-repeat; }

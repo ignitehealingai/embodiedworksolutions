@@ -450,6 +450,7 @@ ai = page_hero('ai.webp', 'Staying human with AI', 'Let’s take the mystery out
         </ul>
       </div>
       <div>
+        <figure class="grounded-photo"><img src="assets/photos/grounded-roots.webp" alt="A tree’s roots spreading wide across the leaf-covered forest floor" loading="lazy" width="900" height="675" /></figure>
         <h3>More on this from Cracks &amp; Seeds</h3>
         <ul class="res">
           <li><a href="https://cracksandseeds.substack.com/p/the-believable-no" target="_blank" rel="noopener">The Believable No</a>. Consent, repair, and the AI that never refuses us.</li>
@@ -470,7 +471,7 @@ ai = page_hero('ai.webp', 'Staying human with AI', 'Let’s take the mystery out
   </div>
 </section>
 
-
+<div class="nature-break" role="img" aria-label="A creek running through a spring forest, with redbuds blooming along the bank"></div>
 <section class="band faq" id="questions" style="background:var(--forest-pale)">
   <div class="wrap narrow">
     <p class="eyebrow">The real concerns</p>

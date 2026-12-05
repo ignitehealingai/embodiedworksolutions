@@ -91,3 +91,5 @@ task (real conversation, real sticky notes) rather than pose. Skip direct eye
 contact with the camera. Natural range of ages, bodies, and backgrounds.
 
 - `thread-trunks.webp` (About, The common thread): SK's own photo. Four trunks from one base.
+- `grounded-roots.webp` (Staying human with AI, Staying grounded): SK's own photo.
+- `creek-redbud.webp` (Staying human with AI, break before Questions): SK's own photo.
