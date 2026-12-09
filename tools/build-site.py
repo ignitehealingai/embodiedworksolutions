@@ -43,11 +43,11 @@ def head(title, desc, path):
 <a class="skip" href="#main">Skip to content</a>
 '''
 
-NAV_ITEMS = [('index.html', 'Home'), ('who-i-work-with.html', 'Who I work with'), ('ai.html', 'Staying human with AI'), ('about.html', 'About'), ('index.html#contact', 'Free consultation')]
+NAV_ITEMS = [('index.html', 'Home'), ('ai.html', 'Staying human with AI'), ('about.html', 'About'), ('index.html#contact', 'Free consultation')]
 
 def nav(cur):
     c = lambda f: ' aria-current="page"' if f == cur else ''
-    desk = ''.join(f'\n      <li><a href="{f}"{c(f)}>{l}</a></li>' for f, l in NAV_ITEMS[1:4])
+    desk = ''.join(f'\n      <li><a href="{f}"{c(f)}>{l}</a></li>' for f, l in NAV_ITEMS[1:3])
     mob = ''.join(f'\n      <li><a href="{f}"{c(f)}>{l}</a></li>' for f, l in NAV_ITEMS)
     return f'''<nav aria-label="Main">
   <div class="wrap">
@@ -71,7 +71,7 @@ FOOT = f'''<footer>
     <div class="foot-row">
       <span><a href="mailto:{EMAIL}">{EMAIL}</a></span>
       <div class="foot-links">
-        <a href="who-i-work-with.html">Who I work with</a><a href="ai.html">Staying human with AI</a><a href="about.html">About</a><a href="index.html#contact">Free consultation</a>
+        <a href="ai.html">Staying human with AI</a><a href="about.html">About</a><a href="index.html#contact">Free consultation</a>
         <a href="https://cracksandseeds.substack.com/" target="_blank" rel="noopener">Writing: Cracks &amp; Seeds</a>
       </div>
       <span>© 2026 Embodied Work Solutions, LLC</span>
@@ -131,47 +131,6 @@ def write(path, title, desc, body, extra_head=''):
     open(OUT + path, 'w', encoding='utf-8').write(html)
     print('wrote', path, len(html))
 
-HELP_SEC = f'''<section class="band help" id="help">
-  <div class="wrap">
-    <h2 class="sr-only">How I can help</h2>
-    <div class="halves">
-      <article class="half" id="individuals">
-        <img src="assets/photos/entrepreneur-messy-middle.webp" style="object-position:50% 0%" alt="A woman at her desk with a hand pressed to her forehead, looking down at her laptop" loading="lazy" width="1200" height="900" />
-        <div class="body">
-          <h3 class="title">For Individuals</h3>
-          <p class="subhead">Another brain, another set of eyes, another pair of hands.</p>
-          <ul class="types">
-            <li><span class="who">The overwhelmed entrepreneur</span><span class="q">What could you accomplish if you didn’t have to do it all yourself?</span>We turn the idea into a plan and work through it together.</li>
-            <li><span class="who">The person with scattered systems</span><span class="q">Are your tools working together, or are you holding everything together?</span>We connect, organize, simplify, and automate.</li>
-            <li><span class="who">The AI-curious</span><span class="q">Curious about AI, but not sure where to start?</span>We learn by doing, at your pace, with examples from your own life.</li>
-            <li><span class="who">Bringing your vision to life</span><span class="q">What idea have you been sitting on for way too long?</span>Let’s turn it into something real. Big or small, work or personal: a business plan, a client onboarding process, organizing, sorting, and tagging your digital files, a book project, a care plan for an aging parent, a meal plan that fits your week. Not sure it counts? Ask.</li>
-          </ul>
-          <p class="why"><span class="why-label">From my writing</span>Why I start with the system, not with blame: when things keep falling through the cracks, it’s usually the setup, not you. I wrote about that in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-19-when-the-system" target="_blank" rel="noopener">When the System Silences the Signal</a>.</p>
-          <div class="foot"><a href="index.html#contact" class="btn warm">Get your time back ↗</a></div>
-        </div>
-      </article>
-      <article class="half org" id="organizations">
-        <img src="assets/photos/organizational-change-team.webp" alt="A team’s hands placing colorful sticky notes on a large printed journey map" loading="lazy" width="1200" height="900" />
-        <div class="body">
-          <h3 class="title">For Organizations</h3>
-          <p class="subhead">Technology creates real value when people can actually use it.</p>
-          <ul class="types">
-            <li><span class="who">The leader bringing in AI</span><span class="q">Is your team using the new tools, or working around them?</span>AI readiness, training, and rollout plans people actually follow.</li>
-            <li><span class="who">The team in the middle of a change</span><span class="q">Is your team on board with the change, or just going along with it?</span>We help people make a real, personal connection to what’s in it for them.</li>
-            <li><span class="who">The project that keeps stalling</span><span class="q">What’s really slowing it down?</span>We find the resistance and tackle it head-on, so your project moves forward.</li>
-            <li><span class="who">The team running on empty</span><span class="q">Do your meetings leave people clearer, or more drained?</span>Training built on <a href="about.html#rcsd">Regulation-Centered System Design™</a>: meeting rhythms, feedback norms, and short resets that help people think clearly together.</li>
-          </ul>
-          <p class="why"><span class="why-label">From my writing</span>Why the body is part of how I lead change: hesitation is information, and the rooms we build either support people or strain them. I wrote about learning this through improv in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-18-practicing-leadership" target="_blank" rel="noopener">Practicing Leadership in a Zoo</a>.</p>
-          <div class="foot"><a href="{mail('Organizational consulting inquiry')}" class="btn">Bring everyone along ↗</a></div>
-        </div>
-      </article>
-    </div>
-    <p class="note">Photos are illustrative, not actual clients.</p>
-  </div>
-</section>
-
-'''
-
 # =====================================================================
 # HOME: recognition → perspective → what I do → first step → invitation
 # =====================================================================
@@ -181,7 +140,7 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
     <p class="lede">An outside perspective. A practical plan. A partner in getting it done.</p>
     <div class="actions">
       <a href="index.html#contact" class="btn warm">Book your free consult ↗</a>
-      <a href="who-i-work-with.html" class="btn ghost">See how I can help</a>
+      <a href="#help" class="btn ghost">See how I can help</a>
     </div>
   </div>
 </header>
@@ -227,6 +186,46 @@ home = f'''<header class="photo-hero home-hero" id="top" {bg('header-home.webp',
     </div>
     <p class="body">You’ve probably had a friend sort out in thirty minutes something you’d been struggling with for weeks. That’s the power of an outside view. But a friend comes with history, opinions, and their own stake in what you decide. I bring a fresh perspective with no strings attached. I spot how the pieces connect, what’s really in the way, and what needs to happen first.</p>
     <p class="serif-line">I don’t just help you figure it out. I help you do it.</p>
+  </div>
+</section>
+
+<section class="band help" id="help">
+  <div class="wrap">
+    <p class="eyebrow" style="text-align:center">How I can help</p>
+    <h2 class="sr-only">How I can help</h2>
+    <div class="halves">
+      <article class="half" id="individuals">
+        <img src="assets/photos/entrepreneur-messy-middle.webp" style="object-position:50% 0%" alt="A woman at her desk with a hand pressed to her forehead, looking down at her laptop" loading="lazy" width="1200" height="900" />
+        <div class="body">
+          <h3 class="title">For Individuals</h3>
+          <p class="subhead">Another brain, another set of eyes, another pair of hands.</p>
+          <ul class="types">
+            <li><span class="who">The overwhelmed entrepreneur</span><span class="q">What could you accomplish if you didn’t have to do it all yourself?</span>We turn the idea into a plan and work through it together.</li>
+            <li><span class="who">The person with scattered systems</span><span class="q">Are your tools working together, or are you holding everything together?</span>We connect, organize, simplify, and automate.</li>
+            <li><span class="who">The AI-curious</span><span class="q">Curious about AI, but not sure where to start?</span>We learn by doing, at your pace, with examples from your own life.</li>
+            <li><span class="who">Bringing your vision to life</span><span class="q">What idea have you been sitting on for way too long?</span>Let’s turn it into something real. Big or small, work or personal: a business plan, a client onboarding process, organizing, sorting, and tagging your digital files, a book project, a care plan for an aging parent, a meal plan that fits your week. Not sure it counts? Ask.</li>
+          </ul>
+          <p class="why"><span class="why-label">From my writing</span>Why I start with the system, not with blame: when things keep falling through the cracks, it’s usually the setup, not you. I wrote about that in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-19-when-the-system" target="_blank" rel="noopener">When the System Silences the Signal</a>.</p>
+          <div class="foot"><a href="index.html#contact" class="btn warm">Get your time back ↗</a></div>
+        </div>
+      </article>
+      <article class="half org" id="organizations">
+        <img src="assets/photos/organizational-change-team.webp" alt="A team’s hands placing colorful sticky notes on a large printed journey map" loading="lazy" width="1200" height="900" />
+        <div class="body">
+          <h3 class="title">For Organizations</h3>
+          <p class="subhead">Technology creates real value when people can actually use it.</p>
+          <ul class="types">
+            <li><span class="who">The leader bringing in AI</span><span class="q">Is your team using the new tools, or working around them?</span>AI readiness, training, and rollout plans people actually follow.</li>
+            <li><span class="who">The team in the middle of a change</span><span class="q">Is your team on board with the change, or just going along with it?</span>We help people make a real, personal connection to what’s in it for them.</li>
+            <li><span class="who">The project that keeps stalling</span><span class="q">What’s really slowing it down?</span>We find the resistance and tackle it head-on, so your project moves forward.</li>
+            <li><span class="who">The team running on empty</span><span class="q">Do your meetings leave people clearer, or more drained?</span>Training built on <a href="about.html#rcsd">Regulation-Centered System Design™</a>: meeting rhythms, feedback norms, and short resets that help people think clearly together.</li>
+          </ul>
+          <p class="why"><span class="why-label">From my writing</span>Why the body is part of how I lead change: hesitation is information, and the rooms we build either support people or strain them. I wrote about learning this through improv in <a href="https://cracksandseeds.substack.com/p/cracks-and-seeds-18-practicing-leadership" target="_blank" rel="noopener">Practicing Leadership in a Zoo</a>.</p>
+          <div class="foot"><a href="{mail('Organizational consulting inquiry')}" class="btn">Bring everyone along ↗</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="note">Photos are illustrative, not actual clients.</p>
   </div>
 </section>
 
@@ -434,7 +433,7 @@ ai = page_hero('ai.webp', 'Staying human with AI', 'Let’s take the mystery out
       <div>
         <p>I teach AI the way I approach any system: who does it serve, what does it ask of you, and what are you giving up to use it? Sometimes we’ll use AI to help build your solution. Sometimes I’ll recommend something simpler. The goal is to solve the problem, not to use AI for its own sake.</p>
         <p class="serif-line">AI can give you answers. I help you sort through the details and sharpen what you ask, so you get what you’re really after.</p>
-        <p style="margin-top:1.25rem">Leading AI adoption across a team? <a class="more" href="who-i-work-with.html#organizations">How I help organizations →</a></p>
+        <p style="margin-top:1.25rem">Leading AI adoption across a team? <a class="more" href="index.html#organizations">How I help organizations →</a></p>
       </div>
     </div>
     <div class="two-col grounded" style="margin-top:3rem">
@@ -600,20 +599,7 @@ write('about.html', 'About SK · Project Manager, Business Analyst &amp; AI Educ
       'I’m SK: a thinking partner and implementation partner with 20+ years in technology, project management, business analysis, and organizational change.', about)
 
 # old URLs keep working
-
-# =====================================================================
-# WHO I WORK WITH: individuals and organizations, side by side
-# =====================================================================
-who = page_hero('header-offerings.webp', 'How I can help', 'Who I work with.',
-                'Some people come to me on their own. Some bring their whole team.')
-who += '''
-<main id="main">
-
-''' + HELP_SEC + cta_band('Not sure where you fit? Let’s talk.', 'Start with a free call')
-write('who-i-work-with.html', 'Who I Work With · Support for Individuals &amp; Organizations · Embodied Work Solutions',
-      'Support for overwhelmed entrepreneurs, people with scattered systems, the AI-curious, and organizations bringing people through technology change and AI adoption.', who)
-
-redirect = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Embodied Work Solutions</title><meta http-equiv="refresh" content="0; url=who-i-work-with.html"><link rel="canonical" href="https://embodiedworksolutions.com/who-i-work-with.html"></head><body><p>This page has moved. <a href="who-i-work-with.html">Continue to Who I work with</a>.</p></body></html>\n'
-for p in ('help.html', 'offerings.html'):
+redirect = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Embodied Work Solutions</title><meta http-equiv="refresh" content="0; url=index.html#help"><link rel="canonical" href="https://embodiedworksolutions.com/"></head><body><p>This page has moved. <a href="index.html#help">Continue to the home page</a>.</p></body></html>\n'
+for p in ('help.html', 'offerings.html', 'who-i-work-with.html'):
     open(OUT + p, 'w', encoding='utf-8').write(redirect)
-open(OUT + 'contact.html', 'w', encoding='utf-8').write(redirect.replace('who-i-work-with.html"><link rel="canonical" href="https://embodiedworksolutions.com/who-i-work-with.html', 'index.html#contact"><link rel="canonical" href="https://embodiedworksolutions.com/').replace('<a href="who-i-work-with.html">Continue to Who I work with', '<a href="index.html#contact">Continue to the home page'))
+open(OUT + 'contact.html', 'w', encoding='utf-8').write(redirect.replace('index.html#help', 'index.html#contact'))
